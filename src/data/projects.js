@@ -1,6 +1,7 @@
 export const projects = [
   {
     id: 'white-led-cri',
+    image: '/projects/01-led-cri.svg',
     code: '01 · QUANG HỌC & MÔ PHỎNG',
     title: 'Nghiên cứu mô hình quang tối ưu chỉ số CRI của đèn LED ánh sáng trắng',
     category: 'Quang học',
@@ -22,6 +23,7 @@ export const projects = [
   },
   {
     id: 'eureka-ies-tm30',
+    image: '/projects/02-eureka-tm30.svg',
     code: '02 · NGHIÊN CỨU EURÉKA 27',
     title: 'Đề tài Euréka lần 27: Đánh giá chất lượng màu LED theo IES TM-30-18',
     category: 'Quang học',
@@ -43,6 +45,7 @@ export const projects = [
   },
   {
     id: 'smart-turtle',
+    image: '/projects/03-turtle-iot.svg',
     code: '03 · HỆ THỐNG NHÚNG & IOT',
     title: 'Hệ sinh thái thông minh bảo tồn & ấp nở rùa biển (IoT ESP32)',
     category: 'IoT',
@@ -64,6 +67,7 @@ export const projects = [
   },
   {
     id: 'pid-pso-lfc',
+    image: '/projects/04-pid-pso.svg',
     code: '04 · ĐIỀU KHIỂN & TỰ ĐỘNG HÓA',
     title: 'Tối ưu bộ điều khiển PID bằng giải thuật PSO cho hệ LFC',
     category: 'Tự động hóa',
@@ -85,6 +89,7 @@ export const projects = [
   },
   {
     id: 'cd4017-digital-lock',
+    image: '/projects/05-digital-lock.svg',
     code: '05 · PHẦN CỨNG & MẠCH ĐIỆN TỬ',
     title: 'Mạch khóa số điện tử bảo mật dùng IC CD4017',
     category: 'Tự động hóa',
@@ -106,6 +111,7 @@ export const projects = [
   },
   {
     id: 'hand-tracking-sign',
+    image: '/projects/06-hand-tracking.svg',
     code: '06 · THỊ GIÁC MÁY TÍNH & AI',
     title: 'Hệ thống nhận diện ngôn ngữ ký hiệu qua Hand Tracking',
     category: 'AI & Machine Learning',
@@ -127,6 +133,7 @@ export const projects = [
   },
   {
     id: 'mnist-digit-ml',
+    image: '/projects/07-mnist.svg',
     code: '07 · HỌC MÁY (MACHINE LEARNING)',
     title: 'Phân loại và nhận dạng chữ số viết tay (MNIST)',
     category: 'AI & Machine Learning',
@@ -148,6 +155,7 @@ export const projects = [
   },
   {
     id: 'aqi-forecast-web',
+    image: '/projects/08-aqi-forecast.svg',
     code: '08 · KHOA HỌC DỮ LIỆU & WEB',
     title: 'Hệ thống Web dự báo chất lượng không khí (AQI)',
     category: 'AI & Machine Learning',
@@ -169,6 +177,7 @@ export const projects = [
   },
   {
     id: 'finance-planner-fullstack',
+    image: '/projects/09-finance-planner.svg',
     code: '09 · PHÁT TRIỂN WEB FULL-STACK',
     title: 'Ứng dụng Quản lý Tài chính Cá nhân (Finance Planner)',
     category: 'Phát triển Web',

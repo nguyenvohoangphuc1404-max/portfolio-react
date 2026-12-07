@@ -1,11 +1,11 @@
 export default function ProjectVisual({ id, image, title }) {
   if (image) {
     return (
-      <div className="mb-4 h-36 w-full overflow-hidden rounded-xl border border-slate-200/80 bg-slate-100 dark:border-slate-800 dark:bg-slate-900">
+      <div className="mb-4 aspect-[16/10] w-full overflow-hidden rounded-xl border border-slate-200/80 bg-[#0b1120] dark:border-slate-800">
         <img
           src={image}
           alt={`Hình minh họa dự án ${title}`}
-          className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
+          className="h-full w-full object-contain transition-transform duration-300 group-hover:scale-[1.02]"
         />
       </div>
     );
