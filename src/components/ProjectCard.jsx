@@ -1,46 +1,46 @@
+import ProjectVisual from './ProjectVisual.jsx';
+
 export default function ProjectCard({ project, onOpen }) {
   return (
-    <article className="group relative flex flex-col justify-between rounded-2xl border border-slate-200/90 bg-white p-6 shadow-sm transition-all duration-200 hover:-translate-y-1 hover:border-brand-500/50 hover:shadow-md dark:border-slate-800 dark:bg-slate-800/80 dark:hover:border-brand-500/50">
+    <article className="group flex flex-col justify-between rounded-2xl border border-slate-200/90 bg-white p-5 transition-all hover:border-blue-500/60 dark:border-slate-800 dark:bg-[#0b1120] dark:hover:border-cyan-400/50">
       <div>
-        <div className="flex items-start justify-between gap-3">
-          <h3 className="text-lg font-bold leading-snug text-slate-900 transition-colors group-hover:text-brand-700 dark:text-white dark:group-hover:text-brand-50">
-            {project.title}
-          </h3>
-          {project.year && (
-            <span className="shrink-0 rounded-full bg-slate-100 px-2.5 py-0.5 text-xs font-semibold text-slate-600 dark:bg-slate-700 dark:text-slate-300">
-              {project.year}
-            </span>
-          )}
+        <ProjectVisual id={project.id} />
+
+        <div className="font-mono text-[11px] font-bold tracking-wider text-blue-600 uppercase dark:text-cyan-400">
+          {project.code}
         </div>
 
-        {project.description && (
-          <p className="mt-2.5 line-clamp-3 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
-            {project.description}
-          </p>
-        )}
+        <h3 className="mt-1.5 text-lg font-bold text-slate-900 group-hover:text-blue-600 dark:text-white dark:group-hover:text-cyan-400">
+          {project.title}
+        </h3>
 
-        <ul className="mt-4 flex flex-wrap gap-1.5">
+        <div className="mt-3 flex flex-wrap gap-1.5">
           {project.tags.map((tag) => (
-            <li
+            <span
               key={tag}
-              className="rounded-md bg-brand-50 px-2.5 py-0.5 text-xs font-medium text-brand-700 dark:bg-slate-700/80 dark:text-brand-50"
+              className="rounded-md bg-slate-100 px-2.5 py-0.5 font-mono text-xs font-medium text-slate-700 dark:bg-slate-800/90 dark:text-slate-300"
             >
-              #{tag}
-            </li>
+              {tag}
+            </span>
           ))}
-        </ul>
+        </div>
       </div>
 
-      <div className="mt-5 border-t border-slate-100 pt-3.5 dark:border-slate-700/70">
+      <div className="mt-5 flex items-center justify-between border-t border-slate-100 pt-3.5 dark:border-slate-800">
+        <a
+          href={project.github}
+          target="_blank"
+          rel="noreferrer"
+          className="text-xs font-semibold text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white"
+        >
+          GitHub ↗
+        </a>
         <button
           type="button"
           onClick={onOpen}
-          className="inline-flex items-center gap-1.5 text-sm font-semibold text-brand-700 transition-colors hover:text-brand-500 dark:text-brand-50"
+          className="cursor-pointer text-sm font-bold text-blue-600 hover:text-blue-500 dark:text-cyan-400"
         >
-          <span>Xem chi tiết</span>
-          <span aria-hidden="true" className="transition-transform group-hover:translate-x-1">
-            →
-          </span>
+          Chi tiết ↗
         </button>
       </div>
     </article>

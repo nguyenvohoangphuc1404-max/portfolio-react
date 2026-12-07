@@ -1,42 +1,66 @@
 export const projects = [
   {
     id: 'optical-spectrum',
+    code: '01 — OPTICAL ENGINEERING',
     title: 'Hệ thống đo phổ & đặc tuyến Diode Laser',
+    category: 'Quang học',
     year: '2026',
-    tags: ['python', 'optics', 'hardware'],
-    description:
-      'Xây dựng hệ thống thu nhận và phân tích phổ phát xạ quang học của Diode Laser, tự động hóa đo đặc tuyến dòng – áp – công suất quang và trực quan hóa dữ liệu thí nghiệm.',
+    tags: ['Python', 'Optics', 'Hardware'],
+    github: 'https://github.com/nguyenvohoangphuc1404-max',
+    overview:
+      'Xây dựng hệ thống thu nhận và phân tích phổ phát xạ quang học của Diode Laser, tự động hóa đo đặc tuyến dòng – áp – công suất quang phục vụ thực nghiệm quang học.',
+    role: 'Thiết kế quy trình đo, lập trình phần mềm thu thập & phân tích dữ liệu phổ bằng Python.',
+    techStack: 'Diode Laser, Cảm biến quang phổ, Python (NumPy, Matplotlib, SciPy)',
+    architecture: 'Nguồn dòng điều khiển → Diode Laser → Hệ tán sắc/cảm biến → Thu nhận dữ liệu PC → Xử lý đỉnh bước sóng & đường đặc tuyến.',
+    results: 'Tự động xác định bước sóng đỉnh (peak wavelength), độ rộng phổ bán cực đại (FWHM) và ngưỡng phát laser.',
+    limitations: 'Cần bổ sung buồng ổn nhiệt TEC để giảm trôi bước sóng khi đo trong thời gian dài.',
   },
   {
     id: 'smart-turtle',
-    title: 'Hệ thống nuôi rùa thông minh IoT (ESP32)',
+    code: '02 — EMBEDDED SYSTEMS',
+    title: 'Hệ thống nuôi rùa thông minh IoT',
+    category: 'IoT',
     year: '2026',
-    tags: ['iot', 'esp32', 'hardware'],
-    description:
-      'Tự động cho ăn bằng Servo SG90, đo mực nước bằng cảm biến siêu âm HC-SR04, giám sát ánh sáng qua Photodiode-TH373, điều khiển bơm 5V và đồng bộ dữ liệu thời gian thực lên ThingsBoard MQTT.',
+    tags: ['ESP32', 'MQTT', 'ThingsBoard'],
+    github: 'https://github.com/nguyenvohoangphuc1404-max',
+    overview:
+      'Tự động hóa chăm sóc môi trường nuôi rùa bán cạn: cho ăn định lượng theo lịch, giám sát mực nước, cường độ ánh sáng và điều khiển bơm lọc tự động.',
+    role: 'Phát triển firmware ESP32, tích hợp cảm biến siêu âm, cảm biến ánh sáng, cơ cấu servo, bơm 5V và cấu hình dashboard ThingsBoard MQTT (mô-đun relay do thành viên khác trong nhóm phụ trách).',
+    techStack: 'ESP32, Servo SG90, HC-SR04, Photodiode-TH373, Bơm mini 5V, ThingsBoard MQTT',
+    architecture: 'Cảm biến (HC-SR04, TH373) → ESP32 xử lý logic → Điều khiển Servo SG90 & Bơm 5V ↔ Giao thức MQTT ↔ ThingsBoard Cloud.',
+    results: 'Giám sát mực nước và ánh sáng theo thời gian thực với độ trễ < 1 giây, tự động nhả thức ăn chính xác theo lịch.',
+    limitations: 'Chưa tích hợp nguồn pin dự phòng UPS khi mất điện lưới.',
   },
   {
     id: 'white-led-cri',
+    code: '03 — SCIENTIFIC RESEARCH',
     title: 'Tối ưu chỉ số hoàn màu CRI cho LED ánh sáng trắng',
+    category: 'Quang học',
     year: '2026',
-    tags: ['matlab', 'optics', 'data'],
-    description:
-      'Mô phỏng phổ phát xạ LED ánh sáng trắng và bột huỳnh quang đỏ vùng 600–750 nm trên MATLAB bằng hàm Gaussian bất đối xứng, đánh giá chỉ số hoàn màu theo chuẩn IES TM-30-18.',
+    tags: ['MATLAB', 'Optics', 'Data'],
+    github: 'https://github.com/nguyenvohoangphuc1404-max',
+    overview:
+      'Nghiên cứu cải thiện chất lượng ánh sáng của LED ánh sáng trắng bằng cách bổ sung vùng phát xạ đỏ (600–750 nm) nhằm nâng cao chỉ số hoàn màu CRI và độ trung thực màu Rf.',
+    role: 'Xây dựng mô hình toán học phổ phát xạ trên MATLAB, tối ưu hóa tham số phổ và đối chiếu với dữ liệu thực nghiệm.',
+    techStack: 'MATLAB R2025b, Mô hình hàm Gaussian bất đối xứng, Tiêu chuẩn IES TM-30-18',
+    architecture: 'Dữ liệu phổ thực nghiệm → Khớp hàm Gaussian bất đối xứng → Tối ưu tương quan chéo chuẩn hóa (NCC) → Tính toán CRI & IES TM-30-18.',
+    results: 'Tăng đáng kể chỉ số hoàn màu vùng đỏ sâu (R9) trong khi vẫn duy trì hiệu suất phát quang tối ưu.',
+    limitations: 'Mô hình hiện tại tập trung vào mô phỏng quang học, cần thử nghiệm đóng gói mẫu thực tế ở giai đoạn tiếp theo.',
   },
   {
     id: 'ultrasonic-radar',
+    code: '04 — HARDWARE & SOFTWARE',
     title: 'Radar siêu âm quét vật cản thời gian thực',
+    category: 'Tự động hóa',
     year: '2026',
-    tags: ['esp32', 'web', 'iot'],
-    description:
-      'Hệ thống quét góc bằng ESP32 kết hợp cảm biến siêu âm, truyền dữ liệu trực tiếp lên giao diện quét radar HTML5 Canvas thông qua Web Serial API trên trình duyệt.',
-  },
-  {
-    id: 'portfolio-v2',
-    title: 'Portfolio Cá nhân (React & Tailwind v4)',
-    year: '2026',
-    tags: ['web', 'react', 'css'],
-    description:
-      'Ứng dụng web giới thiệu dự án khoa học – kỹ thuật, tích hợp lọc đa điều kiện, biểu đồ SVG tương tác, tải dữ liệu GitHub API có bộ nhớ đệm và hỗ trợ Dark Mode.',
+    tags: ['ESP32', 'Web Serial', 'Canvas'],
+    github: 'https://github.com/nguyenvohoangphuc1404-max',
+    overview:
+      'Hệ thống quét khoảng cách vật cản theo góc quay 180° và hiển thị trực quan trên giao diện radar mô phỏng ngay trên trình duyệt web.',
+    role: 'Lập trình điều khiển góc quét trên ESP32 và xây dựng giao diện radar HTML5 Canvas kết nối qua Web Serial API.',
+    techStack: 'ESP32, Cảm biến siêu âm, Servo quét góc, HTML5 Canvas, Web Serial API',
+    architecture: 'Servo quay 0°–180° + Cảm biến siêu âm → ESP32 gửi gói tin (Góc, Khoảng cách) qua UART → Trình duyệt đọc Web Serial → Vẽ tia quét Canvas.',
+    results: 'Hiển thị mượt mà vùng quét 180° với vệt mờ radar và cảnh báo vị trí vật cản theo thời gian thực.',
+    limitations: 'Bị giới hạn tốc độ quét bởi thời gian phản hồi của sóng siêu âm ở khoảng cách xa.',
   },
 ];

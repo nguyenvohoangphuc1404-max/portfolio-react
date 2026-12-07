@@ -3,200 +3,278 @@ import { projects } from './data/projects.js';
 import { series } from './data/measurements.js';
 import Header from './components/Header.jsx';
 import Hero from './components/Hero.jsx';
-import About from './components/About.jsx';
-import TagFilter from './components/TagFilter.jsx';
 import ProjectList from './components/ProjectList.jsx';
-import GitHubRepos from './components/GitHubRepos.jsx';
+import About from './components/About.jsx';
 import Lab from './components/Lab.jsx';
 import LineChart from './components/LineChart.jsx';
+import GitHubRepos from './components/GitHubRepos.jsx';
 import ContactForm from './components/ContactForm.jsx';
 import './index.css';
 
-const tags = [...new Set(projects.flatMap((p) => p.tags))];
+const categories = ['all', 'IoT', 'Quang học', 'Tự động hóa'];
 
 export default function App() {
-  const [activeTag, setActiveTag] = useState('all');
-  const [query, setQuery] = useState('');
-
+  const [activeCat, setActiveCat] = useState('all');
   const [seriesIdx, setSeriesIdx] = useState(0);
   const [count, setCount] = useState(series[0].points.length);
   const [selected, setSelected] = useState(0);
+  const [chartType, setChartType] = useState('line');
+  const [copiedCsv, setCopiedCsv] = useState(false);
 
-  const shown = projects
-    .filter((p) => activeTag === 'all' || p.tags.includes(activeTag))
-    .filter((p) => p.title.toLowerCase().includes(query.toLowerCase()));
+  const shown = projects.filter((p) => activeCat === 'all' || p.category === activeCat);
 
   const currentSeries = series[seriesIdx];
   const points = currentSeries.points.slice(0, count);
   const avg = (points.reduce((a, b) => a + b, 0) / points.length).toFixed(1);
+  const maxVal = Math.max(...points).toFixed(1);
+  const minVal = Math.min(...points).toFixed(1);
   const safeSelected = selected < points.length ? selected : 0;
 
-  function resetFilters() {
-    setActiveTag('all');
-    setQuery('');
+  function handleCopyCsv() {
+    const csv = ['Mau,Gia_tri_' + currentSeries.unit, ...points.map((v, i) => `${i + 1},${v}`)].join('\n');
+    navigator.clipboard?.writeText(csv);
+    setCopiedCsv(true);
+    setTimeout(() => setCopiedCsv(false), 2000);
   }
 
   return (
-    <div className="min-h-screen px-4 pb-12 sm:px-6">
-      <div className="mx-auto max-w-4xl">
-        <Header />
-        <Hero />
-        <About />
+    <div className="min-h-screen">
+      <Header />
 
-        <section id="projects" className="mt-16 scroll-mt-20 border-t border-slate-200/80 pt-12 dark:border-slate-800">
-          <div className="flex flex-wrap items-end justify-between gap-2">
+      <main className="mx-auto max-w-[1280px] px-4 py-8 sm:px-8">
+        <Hero />
+
+        {/* 03. Featured Projects */}
+        <section id="projects" className="mt-14 scroll-mt-20">
+          <div className="flex flex-wrap items-end justify-between gap-4">
             <div>
-              <h2 className="text-2xl font-extrabold tracking-tight text-slate-900 dark:text-white">
+              <span className="font-mono text-xs font-bold tracking-wider text-blue-600 uppercase dark:text-cyan-400">
+                Core Research Areas
+              </span>
+              <h2 className="mt-1 text-2xl font-extrabold tracking-tight text-slate-900 dark:text-white sm:text-3xl">
                 Dự án nổi bật
               </h2>
-              <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
-                Các đề tài nghiên cứu vật lý, hệ thống nhúng IoT và phát triển phần mềm
-              </p>
             </div>
-            <span className="rounded-full bg-slate-100 px-3 py-1 text-xs font-semibold text-slate-600 dark:bg-slate-800 dark:text-slate-300">
-              Đang hiện {shown.length} / {projects.length} dự án
-            </span>
-          </div>
 
-          <div className="mt-5 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-slate-200/80 bg-slate-50/70 p-3 dark:border-slate-800 dark:bg-slate-800/40">
-            <TagFilter tags={tags} activeTag={activeTag} onChange={setActiveTag} />
-            <input
-              type="search"
-              className="w-full rounded-lg border border-slate-300 bg-white px-3.5 py-1.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-brand-700 focus:outline-none dark:border-slate-700 dark:bg-slate-900 dark:text-white sm:w-64"
-              placeholder="Tìm theo tên dự án..."
-              value={query}
-              onChange={(e) => setQuery(e.target.value)}
-            />
+            <div className="flex flex-wrap gap-2">
+              {categories.map((cat) => (
+                <button
+                  key={cat}
+                  type="button"
+                  onClick={() => setActiveCat(cat)}
+                  className={`cursor-pointer rounded-xl px-3.5 py-1.5 text-xs font-bold transition ${
+                    activeCat === cat
+                      ? 'bg-blue-600 text-white'
+                      : 'border border-slate-200 bg-white text-slate-600 hover:border-blue-500 dark:border-slate-800 dark:bg-[#0b1120] dark:text-slate-300'
+                  }`}
+                >
+                  {cat === 'all' ? 'Tất cả' : cat}
+                </button>
+              ))}
+            </div>
           </div>
 
           <div className="mt-6">
-            <ProjectList projects={shown} onReset={resetFilters} />
+            <ProjectList projects={shown} onReset={() => setActiveCat('all')} />
           </div>
         </section>
 
-        <section id="repos" className="mt-16 scroll-mt-20 border-t border-slate-200/80 pt-12 dark:border-slate-800">
-          <div className="mb-6">
-            <h2 className="text-2xl font-extrabold tracking-tight text-slate-900 dark:text-white">
-              Kho mã nguồn GitHub
-            </h2>
-            <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
-              Cập nhật tự động từ tài khoản @nguyenvohoangphuc1404-max
-            </p>
-          </div>
-          <GitHubRepos username="nguyenvohoangphuc1404-max" />
-        </section>
+        {/* 04 - 06. About, Skills Bento Grid, Research Spotlight & Timeline */}
+        <About />
 
+        {/* 07. Physics & IoT Lab */}
         <Lab />
 
-        <section id="measurements" className="mt-16 scroll-mt-20 border-t border-slate-200/80 pt-12 dark:border-slate-800">
-          <div className="mb-5">
-            <h2 className="text-2xl font-extrabold tracking-tight text-slate-900 dark:text-white">
-              Trực quan hóa số liệu đo: {currentSeries.label}
-            </h2>
-            <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
-              Kéo thanh trượt để thay đổi số mẫu hoặc nhấp trực tiếp vào từng điểm dữ liệu trên đồ thị
-            </p>
+        {/* 08. Laboratory Analytics */}
+        <section id="analytics" className="mt-14 scroll-mt-20">
+          <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
+            <div>
+              <span className="font-mono text-xs font-bold tracking-wider text-blue-600 uppercase dark:text-cyan-400">
+                Laboratory Analytics
+              </span>
+              <h2 className="mt-1 text-2xl font-extrabold tracking-tight text-slate-900 dark:text-white sm:text-3xl">
+                Trực quan hóa số liệu đo: {currentSeries.label}
+              </h2>
+            </div>
+
+            <div className="flex flex-wrap items-center gap-2">
+              <button
+                type="button"
+                onClick={() => setChartType(chartType === 'line' ? 'bar' : 'line')}
+                className="cursor-pointer rounded-xl border border-slate-300 bg-white px-3.5 py-1.5 text-xs font-bold dark:border-slate-700 dark:bg-[#0b1120]"
+              >
+                {chartType === 'line' ? 'Chuyển sang Biểu đồ Cột' : 'Chuyển sang Biểu đồ Đường'}
+              </button>
+              <button
+                type="button"
+                onClick={handleCopyCsv}
+                className="cursor-pointer rounded-xl bg-blue-600/15 px-3.5 py-1.5 text-xs font-bold text-blue-600 hover:bg-blue-600/25 dark:text-cyan-400"
+              >
+                {copiedCsv ? '✓ Đã sao chép CSV' : 'Sao chép dữ liệu CSV'}
+              </button>
+            </div>
           </div>
 
-          <div className="rounded-2xl border border-slate-200/90 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-slate-800/60">
+          <div className="rounded-2xl border border-slate-200/90 bg-white p-6 dark:border-slate-800 dark:bg-[#0b1120]">
             <div className="flex flex-wrap items-center justify-between gap-4">
-              <div className="filters">
+              <div className="flex flex-wrap gap-2">
                 {series.map((s, idx) => (
                   <button
                     key={s.id}
                     type="button"
-                    className={idx === seriesIdx ? 'active' : ''}
                     onClick={() => {
                       setSeriesIdx(idx);
                       setCount(s.points.length);
                       setSelected(0);
                     }}
+                    className={`cursor-pointer rounded-xl px-3.5 py-1.5 text-xs font-bold ${
+                      idx === seriesIdx
+                        ? 'bg-blue-600 text-white'
+                        : 'border border-slate-200 bg-slate-50 text-slate-600 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300'
+                    }`}
                   >
                     {s.label}
                   </button>
                 ))}
               </div>
 
-              <label className="flex items-center gap-3 text-sm font-medium text-slate-700 dark:text-slate-300">
-                <span>
-                  Số điểm: <strong className="text-brand-700 dark:text-brand-50">{count}</strong>
-                </span>
+              <label className="flex items-center gap-3 text-xs font-bold text-slate-600 dark:text-slate-300">
+                <span>Số mẫu: {count}</span>
                 <input
                   type="range"
                   min="3"
                   max={currentSeries.points.length}
                   value={count}
-                  className="accent-brand-700"
+                  className="accent-blue-600"
                   onChange={(e) => setCount(Number(e.target.value))}
                 />
               </label>
             </div>
 
-            <div className="mt-5 overflow-x-auto">
+            <div className="mt-5">
               <LineChart
                 points={points}
                 unit={currentSeries.unit}
                 selected={safeSelected}
                 onSelect={setSelected}
+                chartType={chartType}
               />
             </div>
 
-            <div className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-3">
-              <div className="rounded-xl bg-slate-50 p-3.5 dark:bg-slate-900/70">
-                <div className="text-xs text-slate-500 dark:text-slate-400">Tổng số mẫu</div>
-                <div className="mt-1 text-lg font-bold text-slate-900 dark:text-white">
-                  {points.length} điểm
-                </div>
-              </div>
-              <div className="rounded-xl bg-slate-50 p-3.5 dark:bg-slate-900/70">
-                <div className="text-xs text-slate-500 dark:text-slate-400">Giá trị trung bình</div>
-                <div className="mt-1 text-lg font-bold text-brand-700 dark:text-brand-50">
+            <div className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-4">
+              <div className="rounded-xl border border-slate-200/80 bg-slate-50 p-3.5 dark:border-slate-800 dark:bg-slate-900">
+                <div className="text-xs text-slate-500">Trung bình</div>
+                <div className="mt-1 font-mono text-lg font-bold text-blue-600 dark:text-cyan-400">
                   {avg} {currentSeries.unit}
                 </div>
               </div>
-              <div className="rounded-xl bg-slate-50 p-3.5 dark:bg-slate-900/70">
-                <div className="text-xs text-slate-500 dark:text-slate-400">
-                  Điểm đang chọn (#{safeSelected + 1})
+              <div className="rounded-xl border border-slate-200/80 bg-slate-50 p-3.5 dark:border-slate-800 dark:bg-slate-900">
+                <div className="text-xs text-slate-500">Cao nhất</div>
+                <div className="mt-1 font-mono text-lg font-bold text-emerald-500">
+                  {maxVal} {currentSeries.unit}
                 </div>
-                <div className="mt-1 text-lg font-bold text-slate-900 dark:text-white">
-                  {points[safeSelected]} {currentSeries.unit}
+              </div>
+              <div className="rounded-xl border border-slate-200/80 bg-slate-50 p-3.5 dark:border-slate-800 dark:bg-slate-900">
+                <div className="text-xs text-slate-500">Thấp nhất</div>
+                <div className="mt-1 font-mono text-lg font-bold text-violet-500">
+                  {minVal} {currentSeries.unit}
+                </div>
+              </div>
+              <div className="rounded-xl border border-slate-200/80 bg-slate-50 p-3.5 dark:border-slate-800 dark:bg-slate-900">
+                <div className="text-xs text-slate-500">Số mẫu đang xét</div>
+                <div className="mt-1 font-mono text-lg font-bold text-slate-900 dark:text-white">
+                  {points.length} mẫu
                 </div>
               </div>
             </div>
           </div>
         </section>
 
-        <section id="contact" className="mt-16 scroll-mt-20 border-t border-slate-200/80 pt-12 dark:border-slate-800">
-          <div className="grid gap-8 md:grid-cols-5">
-            <div className="md:col-span-2">
-              <h2 className="text-2xl font-extrabold tracking-tight text-slate-900 dark:text-white">
-                Kết nối & Liên hệ
+        {/* 09. GitHub Activity */}
+        <section id="repos" className="mt-14 scroll-mt-20">
+          <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
+            <div>
+              <span className="font-mono text-xs font-bold tracking-wider text-blue-600 uppercase dark:text-cyan-400">
+                Open Source & Code
+              </span>
+              <h2 className="mt-1 text-2xl font-extrabold tracking-tight text-slate-900 dark:text-white sm:text-3xl">
+                GitHub Overview
               </h2>
-              <p className="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
-                Bạn có câu hỏi về các dự án IoT, mô phỏng quang học hoặc muốn trao đổi học thuật? Hãy để lại lời nhắn nhé.
+            </div>
+            <a
+              href="https://github.com/nguyenvohoangphuc1404-max"
+              target="_blank"
+              rel="noreferrer"
+              className="text-sm font-bold text-blue-600 hover:underline dark:text-cyan-400"
+            >
+              View profile (@nguyenvohoangphuc1404-max) ↗
+            </a>
+          </div>
+          <GitHubRepos username="nguyenvohoangphuc1404-max" />
+        </section>
+
+        {/* 10. Contact */}
+        <section id="contact" className="mt-14 scroll-mt-20">
+          <div className="grid gap-8 rounded-3xl border border-slate-200/90 bg-white p-7 dark:border-slate-800 dark:bg-[#0b1120] lg:grid-cols-5 sm:p-10">
+            <div className="lg:col-span-2">
+              <span className="font-mono text-xs font-bold tracking-wider text-blue-600 uppercase dark:text-cyan-400">
+                Contact
+              </span>
+              <h2 className="mt-1 text-2xl font-extrabold text-slate-900 dark:text-white sm:text-3xl">
+                Let's work together.
+              </h2>
+              <p className="mt-3 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+                Liên hệ để trao đổi về dự án nhúng IoT, mô phỏng quang học hoặc cơ hội hợp tác nghiên cứu và thực tập.
               </p>
-              <div className="mt-5 space-y-2 text-sm text-slate-600 dark:text-slate-300">
-                <p>
-                  <strong className="text-slate-900 dark:text-white">Email:</strong>{' '}
+              <div className="mt-6 space-y-2.5 text-sm">
+                <p className="font-mono text-xs text-slate-500">EMAIL TRỰC TIẾP</p>
+                <p className="font-bold text-blue-600 dark:text-cyan-400">
                   nguyenvohoangphuc1404@gmail.com
                 </p>
-                <p>
-                  <strong className="text-slate-900 dark:text-white">Đơn vị:</strong>{' '}
+                <p className="pt-2 font-mono text-xs text-slate-500">ĐƠN VỊ</p>
+                <p className="font-semibold text-slate-800 dark:text-slate-200">
                   ĐH Khoa học Tự nhiên, ĐHQG-HCM
                 </p>
               </div>
             </div>
 
-            <div className="rounded-2xl border border-slate-200/90 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-slate-800/60 md:col-span-3">
+            <div className="lg:col-span-3">
               <ContactForm />
             </div>
           </div>
         </section>
+      </main>
 
-        <footer className="mt-16 border-t border-slate-200/80 pt-6 text-center text-xs text-slate-500 dark:border-slate-800 dark:text-slate-400">
-          © 2026 Nguyễn Võ Hoàng Phúc · Xây dựng với React, Vite & Tailwind CSS v4
-        </footer>
-      </div>
+      {/* 11. Footer */}
+      <footer className="mt-16 border-t border-slate-200/80 bg-white/50 py-8 dark:border-slate-800 dark:bg-[#060913]">
+        <div className="mx-auto flex max-w-[1280px] flex-wrap items-center justify-between gap-4 px-4 sm:px-8">
+          <div className="flex items-center gap-2.5">
+            <span className="font-mono text-base font-black text-blue-600 dark:text-cyan-400">
+              HP.DEV
+            </span>
+            <span className="text-xs text-slate-500">
+              © 2026 Nguyễn Võ Hoàng Phúc · Physics × Technology
+            </span>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-5 text-xs font-semibold text-slate-600 dark:text-slate-400">
+            <a href="#projects" className="hover:text-blue-600 dark:hover:text-cyan-400">Dự án</a>
+            <a href="#research" className="hover:text-blue-600 dark:hover:text-cyan-400">Nghiên cứu</a>
+            <a href="#lab" className="hover:text-blue-600 dark:hover:text-cyan-400">Phòng Lab</a>
+            <a
+              href="https://github.com/nguyenvohoangphuc1404-max"
+              target="_blank"
+              rel="noreferrer"
+              className="hover:text-blue-600 dark:hover:text-cyan-400"
+            >
+              GitHub ↗
+            </a>
+            <a href="#" className="rounded-lg border border-slate-300 px-2.5 py-1 dark:border-slate-700">
+              ↑ Đầu trang
+            </a>
+          </div>
+        </div>
+      </footer>
     </div>
   );
 }

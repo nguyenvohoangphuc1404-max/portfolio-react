@@ -1,73 +1,88 @@
 import { useState } from 'react';
 
 export default function ContactForm() {
-  const [form, setForm] = useState({ name: '', email: '', message: '' });
-  const [errors, setErrors] = useState({});
-  const [submitted, setSubmitted] = useState(false);
+  const [form, setForm] = useState({ name: '', email: '', subject: '', message: '' });
+  const [status, setStatus] = useState('');
 
-  function update(e) {
-    const { name, value } = e.target;
-    setForm((old) => ({ ...old, [name]: value }));
-    setSubmitted(false);
+  function update(field, value) {
+    setForm({ ...form, [field]: value });
   }
 
-  function submit(e) {
+  function handleSubmit(e) {
     e.preventDefault();
-    const next = {};
-    if (!form.name.trim()) next.name = 'Chưa nhập họ tên';
-    if (!form.email.includes('@')) next.email = 'Email chưa hợp lệ';
-    if (form.message.trim().length < 10) next.message = 'Nội dung cần ít nhất 10 ký tự';
-    setErrors(next);
-
-    if (Object.keys(next).length === 0) {
-      setSubmitted(true);
-      setForm({ name: '', email: '', message: '' });
+    if (!form.name.trim() || !form.email.includes('@') || form.message.trim().length < 5) {
+      setStatus('error');
+      return;
     }
+
+    const mailSubject = encodeURIComponent(
+      form.subject.trim() || `[Portfolio] Liên hệ từ ${form.name}`
+    );
+    const mailBody = encodeURIComponent(
+      `Họ tên: ${form.name}\nEmail phản hồi: ${form.email}\n\nNội dung:\n${form.message}`
+    );
+    window.location.href = `mailto:nguyenvohoangphuc1404@gmail.com?subject=${mailSubject}&body=${mailBody}`;
+    setStatus('sent');
   }
 
   return (
-    <form className="contact-form" onSubmit={submit} noValidate>
-      <div className="field">
-        <label htmlFor="name">Họ và tên</label>
+    <form className="contact-form" onSubmit={handleSubmit} noValidate>
+      <div className="grid gap-4 sm:grid-cols-2">
+        <label>
+          Họ và tên
+          <input
+            type="text"
+            placeholder="Nguyễn Văn A"
+            value={form.name}
+            onChange={(e) => update('name', e.target.value)}
+            required
+          />
+        </label>
+        <label>
+          Email của bạn
+          <input
+            type="email"
+            placeholder="email@example.com"
+            value={form.email}
+            onChange={(e) => update('email', e.target.value)}
+            required
+          />
+        </label>
+      </div>
+
+      <label>
+        Chủ đề
         <input
-          id="name"
-          name="name"
           type="text"
-          value={form.name}
-          onChange={update}
-          placeholder="Nhập họ tên của bạn"
+          placeholder="Trao đổi về dự án IoT / Cơ hội thực tập..."
+          value={form.subject}
+          onChange={(e) => update('subject', e.target.value)}
         />
-        {errors.name && <span className="error">{errors.name}</span>}
-      </div>
+      </label>
 
-      <div className="field">
-        <label htmlFor="email">Email</label>
-        <input
-          id="email"
-          name="email"
-          type="email"
-          value={form.email}
-          onChange={update}
-          placeholder="email@example.com"
-        />
-        {errors.email && <span className="error">{errors.email}</span>}
-      </div>
-
-      <div className="field">
-        <label htmlFor="message">Lời nhắn</label>
+      <label>
+        Lời nhắn
         <textarea
-          id="message"
-          name="message"
           rows="4"
+          placeholder="Nhập nội dung lời nhắn của bạn..."
           value={form.message}
-          onChange={update}
-          placeholder="Nhập nội dung liên hệ (tối thiểu 10 ký tự)..."
+          onChange={(e) => update('message', e.target.value)}
+          required
         />
-        {errors.message && <span className="error">{errors.message}</span>}
-      </div>
+      </label>
 
-      <button type="submit">Gửi liên hệ</button>
-      {submitted && <p className="success">Đã gửi thông tin liên hệ thành công!</p>}
+      <button type="submit">Gửi lời nhắn qua Email ↗</button>
+
+      {status === 'error' && (
+        <p className="text-xs font-semibold text-rose-500">
+          Vui lòng điền đầy đủ họ tên, email hợp lệ và lời nhắn tối thiểu 5 ký tự.
+        </p>
+      )}
+      {status === 'sent' && (
+        <p className="text-xs font-semibold text-emerald-500">
+          Đã mở ứng dụng gửi Email tới nguyenvohoangphuc1404@gmail.com!
+        </p>
+      )}
     </form>
   );
 }

@@ -1,102 +1,178 @@
+const skillGroups = [
+  {
+    icon: '🔌',
+    title: 'Embedded Systems',
+    items: ['ESP32', 'Arduino', 'C / C++', 'I2C', 'UART', 'SPI'],
+  },
+  {
+    icon: '📡',
+    title: 'Internet of Things',
+    items: ['MQTT', 'ThingsBoard', 'ESP-NOW', 'HC-SR04', 'Photodiode'],
+  },
+  {
+    icon: '💻',
+    title: 'Software Development',
+    items: ['Python', 'React', 'JavaScript', 'HTML5', 'Tailwind CSS', 'SQL'],
+  },
+  {
+    icon: '🔬',
+    title: 'Physics & Research',
+    items: ['Optics', 'Spectroscopy', 'White LED CRI', 'MATLAB', 'IES TM-30-18'],
+  },
+  {
+    icon: '⚙️',
+    title: 'Industrial Automation',
+    items: ['PLC Omron CP2E', 'Ladder Logic', 'CX-Programmer'],
+  },
+  {
+    icon: '📊',
+    title: 'Data & Simulation',
+    items: ['Data Analysis', 'Signal Processing', 'Numerical Methods', 'OriginLab'],
+  },
+];
+
+const timeline = [
+  {
+    period: '2023 – Hiện tại',
+    title: 'Sinh viên Vật lý học – Chuyên ngành Vật lý Tin học',
+    place: 'Trường Đại học Khoa học Tự nhiên, ĐHQG-HCM (MSSV: 23130203)',
+    desc: 'Tập trung vào đo lường vật lý bằng máy tính, lập trình hệ thống nhúng, xử lý tín hiệu số và mô phỏng quang học.',
+  },
+  {
+    period: '2026',
+    title: 'Nghiên cứu Khoa học & Hội nghị Khoa học Trẻ ĐHQG-HCM',
+    place: 'Đề tài tối ưu chỉ số hoàn màu CRI cho LED ánh sáng trắng',
+    desc: 'Mô phỏng phổ phát xạ vùng 600–750 nm trên MATLAB, đánh giá độ trung thực màu theo chuẩn IES TM-30-18.',
+  },
+  {
+    period: '2025 – 2026',
+    title: 'Phát triển các hệ thống nhúng IoT & Tự động hóa PLC',
+    place: 'Dự án thực hành Phòng thí nghiệm & Cuộc thi học thuật',
+    desc: 'Triển khai hệ thống nuôi rùa thông minh ESP32 MQTT, radar siêu âm Web Serial và lập trình điều khiển PLC Omron.',
+  },
+];
+
 export default function About() {
   return (
-    <section
-      id="about"
-      className="mt-16 scroll-mt-20 border-t border-slate-200/80 pt-12 dark:border-slate-800"
-    >
-      <div className="mb-6">
-        <h2 className="text-2xl font-extrabold tracking-tight text-slate-900 dark:text-white">
-          Giới thiệu & Định hướng
-        </h2>
-        <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
-          Kết hợp tư duy vật lý thực nghiệm với kỹ thuật lập trình nhúng và phát triển phần mềm
-        </p>
-      </div>
-
-      <div className="grid gap-6 md:grid-cols-2">
-        <div className="rounded-2xl border border-slate-200/90 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-slate-800/60">
-          <h3 className="text-base font-bold text-brand-700 dark:text-brand-50">
-            Học vấn & Chuyên ngành
-          </h3>
-          <p className="mt-3 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
-            Mình hiện là sinh viên ngành{' '}
-            <strong className="font-semibold text-slate-900 dark:text-white">
-              Vật lý học – Chuyên ngành Vật lý Tin học
-            </strong>{' '}
-            tại Trường Đại học Khoa học Tự nhiên, ĐHQG-HCM. Mình tập trung vào việc ứng dụng tin học, cảm biến và vi điều khiển để tự động hóa các phép đo vật lý và xử lý dữ liệu khoa học.
-          </p>
-          <ul className="mt-4 space-y-2 text-sm text-slate-600 dark:text-slate-300">
-            <li className="flex items-center gap-2">
-              <span className="h-1.5 w-1.5 rounded-full bg-brand-500" />
-              <span>Hệ thống nhúng & IoT thời gian thực (ESP32, MQTT, Web Serial)</span>
-            </li>
-            <li className="flex items-center gap-2">
-              <span className="h-1.5 w-1.5 rounded-full bg-brand-500" />
-              <span>Đo lường quang phổ LED, Diode Laser & mô phỏng MATLAB</span>
-            </li>
-            <li className="flex items-center gap-2">
-              <span className="h-1.5 w-1.5 rounded-full bg-brand-500" />
-              <span>Phát triển giao diện Web trực quan hóa dữ liệu (React, Next.js)</span>
-            </li>
-          </ul>
+    <section id="about" className="mt-14 scroll-mt-20 space-y-12">
+      {/* Bento Grid Kỹ năng */}
+      <div>
+        <div className="mb-6">
+          <span className="font-mono text-xs font-bold tracking-wider text-blue-600 uppercase dark:text-cyan-400">
+            Technical Stack
+          </span>
+          <h2 className="mt-1 text-2xl font-extrabold tracking-tight text-slate-900 dark:text-white sm:text-3xl">
+            Kỹ năng & Công nghệ chuyên môn
+          </h2>
         </div>
 
-        <div className="grid grid-cols-2 gap-4">
-          <div className="flex flex-col justify-between rounded-2xl border border-slate-200/90 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-slate-800/60">
-            <span className="text-xs font-semibold uppercase tracking-wider text-slate-400">
-              Phần cứng & IoT
-            </span>
-            <div className="mt-3">
-              <div className="text-lg font-extrabold text-slate-900 dark:text-white">
-                ESP32 / S3
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {skillGroups.map((group) => (
+            <div
+              key={group.title}
+              className="rounded-2xl border border-slate-200/90 bg-white p-5 transition-colors hover:border-blue-500/50 dark:border-slate-800 dark:bg-[#0b1120]"
+            >
+              <div className="flex items-center gap-2.5">
+                <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-blue-500/10 text-lg">
+                  {group.icon}
+                </span>
+                <h3 className="text-base font-bold text-slate-900 dark:text-white">
+                  {group.title}
+                </h3>
               </div>
-              <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
-                Cảm biến quang, siêu âm, I2S audio, ThingsBoard
-              </p>
+              <div className="mt-4 flex flex-wrap gap-1.5">
+                {group.items.map((skill) => (
+                  <span
+                    key={skill}
+                    className="rounded-md border border-slate-200 bg-slate-50 px-2.5 py-1 font-mono text-xs font-medium text-slate-700 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300"
+                  >
+                    {skill}
+                  </span>
+                ))}
+              </div>
             </div>
-          </div>
+          ))}
+        </div>
+      </div>
 
-          <div className="flex flex-col justify-between rounded-2xl border border-slate-200/90 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-slate-800/60">
-            <span className="text-xs font-semibold uppercase tracking-wider text-slate-400">
-              Mô phỏng & Dữ liệu
+      {/* Khu vực Nghiên cứu khoa học nổi bật (LED ánh sáng trắng & CRI) */}
+      <div
+        id="research"
+        className="scroll-mt-20 rounded-3xl border border-blue-500/25 bg-gradient-to-br from-blue-50/70 via-white to-violet-50/60 p-7 dark:border-blue-500/20 dark:from-[#0b132b] dark:via-[#0b1120] dark:to-[#130f26] sm:p-9"
+      >
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <span className="font-mono text-xs font-bold tracking-wider text-violet-600 uppercase dark:text-violet-400">
+              Scientific Research Spotlight
             </span>
-            <div className="mt-3">
-              <div className="text-lg font-extrabold text-slate-900 dark:text-white">
-                Python & MATLAB
-              </div>
-              <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
-                Xử lý tín hiệu, khớp phổ Gaussian, IES TM-30-18
-              </p>
-            </div>
+            <h2 className="mt-1 text-2xl font-extrabold text-slate-900 dark:text-white">
+              Nghiên cứu LED ánh sáng trắng & Tối ưu chỉ số hoàn màu (CRI)
+            </h2>
           </div>
+          <span className="rounded-full border border-violet-500/30 bg-violet-500/10 px-3.5 py-1 text-xs font-bold text-violet-700 dark:text-violet-300">
+            Hội nghị Khoa học Trẻ ĐHQG-HCM 2026
+          </span>
+        </div>
 
-          <div className="flex flex-col justify-between rounded-2xl border border-slate-200/90 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-slate-800/60">
-            <span className="text-xs font-semibold uppercase tracking-wider text-slate-400">
-              Phát triển Web
-            </span>
-            <div className="mt-3">
-              <div className="text-lg font-extrabold text-slate-900 dark:text-white">
-                React & Tailwind
-              </div>
-              <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
-                Component hóa, Custom Hooks, chuẩn Accessibility
-              </p>
-            </div>
-          </div>
+        <p className="mt-4 text-sm leading-relaxed text-slate-600 dark:text-slate-300 sm:text-base">
+          Nghiên cứu giải quyết nhược điểm thiếu hụt vùng phổ đỏ ở LED ánh sáng trắng thương mại thông qua việc bổ sung thành phần phát xạ đỏ trong dải bước sóng{' '}
+          <strong className="text-slate-900 dark:text-white">600–750 nm</strong>. Sử dụng mô hình hàm Gaussian bất đối xứng trên MATLAB để mô phỏng phổ tổng hợp và đánh giá toàn diện chất lượng màu sắc theo hệ tiêu chuẩn{' '}
+          <strong className="text-slate-900 dark:text-white">CIE CRI (Ra, R9)</strong> và{' '}
+          <strong className="text-slate-900 dark:text-white">IES TM-30-18 (Rf, Rg)</strong>.
+        </p>
 
-          <div className="flex flex-col justify-between rounded-2xl border border-slate-200/90 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-slate-800/60">
-            <span className="text-xs font-semibold uppercase tracking-wider text-slate-400">
-              Lập trình hệ thống
-            </span>
-            <div className="mt-3">
-              <div className="text-lg font-extrabold text-slate-900 dark:text-white">
-                C / C++ & SQL
-              </div>
-              <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
-                Lập trình hướng đối tượng OOP, cơ sở dữ liệu quan hệ
-              </p>
+        <div className="mt-6 grid gap-3 sm:grid-cols-3">
+          <div className="rounded-xl border border-slate-200/80 bg-white/80 p-4 dark:border-slate-800 dark:bg-slate-900/70">
+            <div className="text-xs text-slate-500 dark:text-slate-400">Vùng phổ bổ sung</div>
+            <div className="mt-1 font-mono text-lg font-bold text-blue-600 dark:text-cyan-400">
+              600 – 750 nm
             </div>
           </div>
+          <div className="rounded-xl border border-slate-200/80 bg-white/80 p-4 dark:border-slate-800 dark:bg-slate-900/70">
+            <div className="text-xs text-slate-500 dark:text-slate-400">Công cụ mô phỏng</div>
+            <div className="mt-1 font-mono text-lg font-bold text-slate-900 dark:text-white">
+              MATLAB & NCC
+            </div>
+          </div>
+          <div className="rounded-xl border border-slate-200/80 bg-white/80 p-4 dark:border-slate-800 dark:bg-slate-900/70">
+            <div className="text-xs text-slate-500 dark:text-slate-400">Chuẩn đánh giá</div>
+            <div className="mt-1 font-mono text-lg font-bold text-violet-600 dark:text-violet-400">
+              IES TM-30-18
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* Education Timeline */}
+      <div>
+        <div className="mb-6">
+          <span className="font-mono text-xs font-bold tracking-wider text-blue-600 uppercase dark:text-cyan-400">
+            Education & Milestones
+          </span>
+          <h2 className="mt-1 text-2xl font-extrabold tracking-tight text-slate-900 dark:text-white sm:text-3xl">
+            Quá trình học tập & Phát triển
+          </h2>
+        </div>
+
+        <div className="space-y-4 border-l-2 border-blue-500/40 pl-6">
+          {timeline.map((item) => (
+            <div
+              key={item.title}
+              className="relative rounded-2xl border border-slate-200/90 bg-white p-5 dark:border-slate-800 dark:bg-[#0b1120]"
+            >
+              <span className="absolute -left-[31px] top-6 h-3 w-3 rounded-full border-2 border-blue-500 bg-white dark:bg-[#060913]" />
+              <span className="font-mono text-xs font-bold text-blue-600 dark:text-cyan-400">
+                {item.period}
+              </span>
+              <h3 className="mt-1 text-base font-bold text-slate-900 dark:text-white">
+                {item.title}
+              </h3>
+              <div className="text-xs font-medium text-slate-500 dark:text-slate-400">
+                {item.place}
+              </div>
+              <p className="mt-2 text-sm text-slate-600 dark:text-slate-300">{item.desc}</p>
+            </div>
+          ))}
         </div>
       </div>
     </section>

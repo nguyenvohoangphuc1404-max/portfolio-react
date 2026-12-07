@@ -1,67 +1,51 @@
-const labItems = [
+const labStations = [
   {
-    code: 'OPT-01',
-    name: 'Hệ đo phổ & đặc tuyến Diode Laser',
-    tools: 'Thu nhận phổ quang học, phân tích đỉnh bước sóng & công suất',
+    code: 'OPT-01 · OPTICAL LABORATORY',
+    title: 'Trạm đo phổ & đặc tuyến quang học',
     status: 'Đang phát triển',
+    statusColor: 'text-amber-500',
+    specs: 'Nguồn nuôi Diode Laser · Cảm biến quang thu phổ · Bước sóng 400–800 nm',
+    note: 'Hiệu chuẩn đường nền (dark current) và đo đáp ứng phổ theo dòng kích thích.',
   },
   {
-    code: 'IOT-02',
-    name: 'Trạm giám sát & cho ăn tự động (ESP32)',
-    tools: 'HC-SR04, Photodiode-TH373, Servo SG90, MQTT ThingsBoard',
+    code: 'IOT-02 · EMBEDDED LABORATORY',
+    title: 'Bàn thực hành vi điều khiển & Cảm biến',
     status: 'Hoàn thiện',
-  },
-  {
-    code: 'SIM-03',
-    name: 'Mô phỏng phổ LED ánh sáng trắng CRI cao',
-    tools: 'MATLAB R2025b, tối ưu hàm Gaussian bất đối xứng vùng 600–750 nm',
-    status: 'Hoàn thiện',
-  },
-  {
-    code: 'RAD-04',
-    name: 'Giao diện quét Radar siêu âm Web Serial',
-    tools: 'ESP32 UART, HTML5 Canvas 2D quét góc thời gian thực',
-    status: 'Hoàn thiện',
+    statusColor: 'text-emerald-400',
+    specs: 'ESP32-S3 · Micro I2S INMP441 · Khuếch đại MAX98357A · OLED I2C · PLC Omron CP2E',
+    note: 'Kiểm thử giao tiếp bus I2C/SPI/I2S, telemetry MQTT và điều khiển relay công nghiệp.',
   },
 ];
 
 export default function Lab() {
   return (
-    <section
-      id="lab"
-      className="mt-16 scroll-mt-20 border-t border-slate-200/80 pt-12 dark:border-slate-800"
-    >
+    <section id="lab" className="mt-14 scroll-mt-20">
       <div className="mb-6">
-        <h2 className="text-2xl font-extrabold tracking-tight text-slate-900 dark:text-white">
-          Góc Thí nghiệm & Thiết bị (Physics & IoT Lab)
+        <span className="font-mono text-xs font-bold tracking-wider text-blue-600 uppercase dark:text-cyan-400">
+          Experimental Setup
+        </span>
+        <h2 className="mt-1 text-2xl font-extrabold tracking-tight text-slate-900 dark:text-white sm:text-3xl">
+          Physics & IoT Laboratory
         </h2>
-        <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
-          Các hệ đo thực nghiệm, mô-đun phần cứng và môi trường mô phỏng đang triển khai
-        </p>
       </div>
 
-      <div className="grid gap-4 sm:grid-cols-2">
-        {labItems.map((item) => (
+      <div className="grid gap-6 md:grid-cols-2">
+        {labStations.map((st) => (
           <div
-            key={item.code}
-            className="flex flex-col justify-between rounded-xl border border-slate-200/90 bg-slate-50/60 p-5 dark:border-slate-800 dark:bg-slate-800/40"
+            key={st.code}
+            className="rounded-2xl border border-slate-200/90 bg-white p-6 dark:border-slate-800 dark:bg-[#0b1120]"
           >
-            <div>
-              <div className="flex items-center justify-between gap-2">
-                <span className="rounded bg-brand-700/10 px-2 py-0.5 font-mono text-xs font-bold text-brand-700 dark:bg-brand-500/20 dark:text-brand-50">
-                  {item.code}
-                </span>
-                <span className="text-xs font-medium text-emerald-700 dark:text-emerald-400">
-                  ● {item.status}
-                </span>
-              </div>
-              <h3 className="mt-2.5 text-base font-bold text-slate-900 dark:text-white">
-                {item.name}
-              </h3>
-              <p className="mt-1.5 text-xs leading-relaxed text-slate-600 dark:text-slate-300">
-                {item.tools}
-              </p>
+            <div className="flex items-center justify-between gap-2">
+              <span className="font-mono text-xs font-bold text-blue-600 dark:text-cyan-400">
+                {st.code}
+              </span>
+              <span className={`text-xs font-bold ${st.statusColor}`}>● {st.status}</span>
             </div>
+            <h3 className="mt-2 text-lg font-bold text-slate-900 dark:text-white">{st.title}</h3>
+            <div className="mt-3 rounded-xl border border-slate-200/80 bg-slate-50 p-3 font-mono text-xs text-slate-700 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300">
+              {st.specs}
+            </div>
+            <p className="mt-3 text-sm text-slate-600 dark:text-slate-400">{st.note}</p>
           </div>
         ))}
       </div>
