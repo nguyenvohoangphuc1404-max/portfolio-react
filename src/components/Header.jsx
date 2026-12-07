@@ -5,8 +5,8 @@ const navLinks = [
   { href: '#projects', label: 'Dự án' },
   { href: '#about', label: 'Kỹ năng' },
   { href: '#research', label: 'Nghiên cứu' },
-  { href: '#lab', label: 'Phòng Lab' },
   { href: '#analytics', label: 'Số liệu' },
+  { href: '#repos', label: 'GitHub' },
   { href: '#contact', label: 'Liên hệ' },
 ];
 

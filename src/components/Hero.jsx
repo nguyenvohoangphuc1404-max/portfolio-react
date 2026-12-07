@@ -24,6 +24,24 @@ export default function Hero() {
             Sinh viên ngành Vật lý học – Chuyên ngành Vật lý Tin học (HCMUS). Kết nối vật lý thực nghiệm, hệ thống nhúng phần cứng và phát triển phần mềm để giải quyết những bài toán kỹ thuật thực tế.
           </p>
 
+          {/* Thông tin liên hệ nhanh đặt ngay đầu trang */}
+          <div className="mt-5 flex flex-wrap items-center justify-center gap-2.5 text-xs font-semibold lg:justify-start">
+            <a
+              href="tel:0342385910"
+              className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-slate-50 px-3 py-1.5 font-mono text-slate-700 transition hover:border-blue-500 hover:text-blue-600 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300 dark:hover:border-cyan-400 dark:hover:text-cyan-400"
+            >
+              <span>📞</span>
+              <span>0342 385 910</span>
+            </a>
+            <a
+              href="mailto:nguyenvohoangphuc1404@gmail.com"
+              className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-slate-50 px-3 py-1.5 font-mono text-slate-700 transition hover:border-blue-500 hover:text-blue-600 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300 dark:hover:border-cyan-400 dark:hover:text-cyan-400"
+            >
+              <span>✉️</span>
+              <span>nguyenvohoangphuc1404@gmail.com</span>
+            </a>
+          </div>
+
           <div className="mt-7 flex flex-wrap items-center justify-center gap-3.5 lg:justify-start">
             <a
               href="#projects"
@@ -35,7 +53,7 @@ export default function Hero() {
               href="#contact"
               className="rounded-xl border border-slate-300 bg-white px-5 py-3 text-sm font-bold text-slate-800 transition hover:border-blue-500 hover:text-blue-600 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:border-cyan-400 dark:hover:text-cyan-400"
             >
-              Liên hệ / Nhận CV
+              Gửi lời nhắn
             </a>
             <a
               href="https://github.com/nguyenvohoangphuc1404-max"

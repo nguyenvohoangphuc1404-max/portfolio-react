@@ -65,47 +65,39 @@ export default function ProjectVisual({ id }) {
         </svg>
       )}
 
-      {id === 'ultrasonic-radar' && (
-        <svg viewBox="0 0 240 80" className="h-full w-full px-6 text-cyan-600 dark:text-cyan-400">
-          <path d="M60 70 A 60 60 0 0 1 180 70" fill="none" stroke="currentColor" strokeWidth="1.5" opacity="0.5" />
-          <path d="M85 70 A 35 35 0 0 1 155 70" fill="none" stroke="currentColor" strokeWidth="1.5" opacity="0.7" />
-          <line x1="120" y1="70" x2="162" y2="26" stroke="currentColor" strokeWidth="2.5" />
-          <circle cx="152" cy="36" r="4" fill="#f43f5e" />
-          <circle cx="120" cy="70" r="3.5" fill="currentColor" />
-        </svg>
-      )}
-
-      {id === 'hand-tracking-ai' && (
+      {id === 'gesture-led-esp32' && (
         <svg viewBox="0 0 240 80" className="h-full w-full px-6 text-blue-600 dark:text-cyan-400">
-          <circle cx="120" cy="54" r="5" fill="currentColor" />
+          <circle cx="95" cy="54" r="5" fill="currentColor" />
           {[
-            [85, 28],
-            [103, 18],
-            [120, 15],
-            [137, 19],
-            [154, 30],
+            [68, 28],
+            [82, 18],
+            [95, 15],
+            [108, 19],
+            [121, 30],
           ].map(([x, y], idx) => (
             <g key={idx}>
-              <line x1="120" y1="54" x2={x} y2={y} stroke="currentColor" strokeWidth="2" opacity="0.7" />
+              <line x1="95" y1="54" x2={x} y2={y} stroke="currentColor" strokeWidth="2" opacity="0.7" />
               <circle cx={x} cy={y} r="3.5" fill="#8b5cf6" />
             </g>
+          ))}
+          <line x1="132" y1="40" x2="156" y2="40" stroke="currentColor" strokeWidth="2" strokeDasharray="3 3" />
+          {[22, 34, 46, 58].map((yPos, idx) => (
+            <circle key={idx} cx="174" cy={yPos} r="4" fill={idx < 3 ? '#22d3ee' : '#64748b'} />
           ))}
         </svg>
       )}
 
-      {id === 'aqi-mnist-ml' && (
-        <svg viewBox="0 0 240 80" className="h-full w-full px-6 text-blue-600 dark:text-blue-400">
-          {[35, 52, 28, 60, 44, 55, 38].map((val, idx) => (
-            <rect
-              key={idx}
-              x={45 + idx * 22}
-              y={70 - val}
-              width="12"
-              height={val}
-              rx="3"
-              fill={idx === 3 ? '#22d3ee' : 'currentColor'}
-              opacity="0.8"
-            />
+      {id === 'cd4017-digital-lock' && (
+        <svg viewBox="0 0 240 80" className="h-full w-full px-6 text-blue-600 dark:text-cyan-400">
+          <rect x="82" y="20" width="76" height="40" rx="6" fill="none" stroke="currentColor" strokeWidth="2" />
+          <text x="120" y="44" textAnchor="middle" fontSize="11" fill="currentColor" fontWeight="bold">
+            CD4017
+          </text>
+          {[28, 36, 44, 52].map((yPos) => (
+            <g key={yPos}>
+              <line x1="68" y1={yPos} x2="82" y2={yPos} stroke="currentColor" strokeWidth="2" />
+              <line x1="158" y1={yPos} x2="172" y2={yPos} stroke="currentColor" strokeWidth="2" />
+            </g>
           ))}
         </svg>
       )}

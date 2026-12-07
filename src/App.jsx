@@ -5,14 +5,12 @@ import Header from './components/Header.jsx';
 import Hero from './components/Hero.jsx';
 import ProjectList from './components/ProjectList.jsx';
 import About from './components/About.jsx';
-import Lab from './components/Lab.jsx';
 import LineChart from './components/LineChart.jsx';
 import GitHubRepos from './components/GitHubRepos.jsx';
 import ContactForm from './components/ContactForm.jsx';
 import './index.css';
 
-const categories = ['all', 'Quang học', 'IoT', 'Tự động hóa', 'AI & Dữ liệu'];
-
+const categories = ['all', 'Quang học', 'IoT', 'Tự động hóa'];
 export default function App() {
   const [activeCat, setActiveCat] = useState('all');
   const [seriesIdx, setSeriesIdx] = useState(0);
@@ -79,8 +77,6 @@ export default function App() {
         </section>
 
         <About />
-
-        <Lab />
 
         <section id="analytics" className="mt-14 scroll-mt-20">
           <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
@@ -257,7 +253,7 @@ export default function App() {
           <div className="flex flex-wrap items-center gap-5 text-xs font-semibold text-slate-600 dark:text-slate-400">
             <a href="#projects" className="hover:text-blue-600 dark:hover:text-cyan-400">Dự án</a>
             <a href="#research" className="hover:text-blue-600 dark:hover:text-cyan-400">Nghiên cứu</a>
-            <a href="#lab" className="hover:text-blue-600 dark:hover:text-cyan-400">Phòng Lab</a>
+            <a href="#analytics" className="hover:text-blue-600 dark:hover:text-cyan-400">Số liệu</a>
             <a
               href="https://github.com/nguyenvohoangphuc1404-max"
               target="_blank"

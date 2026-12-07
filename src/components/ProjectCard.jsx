@@ -10,11 +10,15 @@ export default function ProjectCard({ project, onOpen }) {
           {project.code}
         </div>
 
-        <h3 className="mt-1.5 text-lg font-bold text-slate-900 group-hover:text-blue-600 dark:text-white dark:group-hover:text-cyan-400">
+        <h3 className="mt-1.5 text-lg font-bold leading-snug text-slate-900 group-hover:text-blue-600 dark:text-white dark:group-hover:text-cyan-400">
           {project.title}
         </h3>
 
-        <div className="mt-3 flex flex-wrap gap-1.5">
+        <p className="mt-2.5 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+          {project.summary}
+        </p>
+
+        <div className="mt-4 flex flex-wrap gap-1.5">
           {project.tags.map((tag) => (
             <span
               key={tag}
