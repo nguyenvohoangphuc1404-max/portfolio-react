@@ -11,7 +11,7 @@ import GitHubRepos from './components/GitHubRepos.jsx';
 import ContactForm from './components/ContactForm.jsx';
 import './index.css';
 
-const categories = ['all', 'IoT', 'Quang học', 'Tự động hóa'];
+const categories = ['all', 'Quang học', 'IoT', 'Tự động hóa', 'AI & Dữ liệu'];
 
 export default function App() {
   const [activeCat, setActiveCat] = useState('all');
@@ -44,7 +44,6 @@ export default function App() {
       <main className="mx-auto max-w-[1280px] px-4 py-8 sm:px-8">
         <Hero />
 
-        {/* 03. Featured Projects */}
         <section id="projects" className="mt-14 scroll-mt-20">
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div>
@@ -52,7 +51,7 @@ export default function App() {
                 Core Research Areas
               </span>
               <h2 className="mt-1 text-2xl font-extrabold tracking-tight text-slate-900 dark:text-white sm:text-3xl">
-                Dự án nổi bật
+                Dự án & Nghiên cứu nổi bật ({shown.length}/{projects.length})
               </h2>
             </div>
 
@@ -79,13 +78,10 @@ export default function App() {
           </div>
         </section>
 
-        {/* 04 - 06. About, Skills Bento Grid, Research Spotlight & Timeline */}
         <About />
 
-        {/* 07. Physics & IoT Lab */}
         <Lab />
 
-        {/* 08. Laboratory Analytics */}
         <section id="analytics" className="mt-14 scroll-mt-20">
           <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
             <div>
@@ -190,7 +186,6 @@ export default function App() {
           </div>
         </section>
 
-        {/* 09. GitHub Activity */}
         <section id="repos" className="mt-14 scroll-mt-20">
           <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
             <div>
@@ -213,7 +208,6 @@ export default function App() {
           <GitHubRepos username="nguyenvohoangphuc1404-max" />
         </section>
 
-        {/* 10. Contact */}
         <section id="contact" className="mt-14 scroll-mt-20">
           <div className="grid gap-8 rounded-3xl border border-slate-200/90 bg-white p-7 dark:border-slate-800 dark:bg-[#0b1120] lg:grid-cols-5 sm:p-10">
             <div className="lg:col-span-2">
@@ -231,6 +225,10 @@ export default function App() {
                 <p className="font-bold text-blue-600 dark:text-cyan-400">
                   nguyenvohoangphuc1404@gmail.com
                 </p>
+                <p className="pt-2 font-mono text-xs text-slate-500">ĐIỆN THOẠI</p>
+                <p className="font-bold text-slate-800 dark:text-slate-200">
+                  0342 385 910
+                </p>
                 <p className="pt-2 font-mono text-xs text-slate-500">ĐƠN VỊ</p>
                 <p className="font-semibold text-slate-800 dark:text-slate-200">
                   ĐH Khoa học Tự nhiên, ĐHQG-HCM
@@ -245,7 +243,6 @@ export default function App() {
         </section>
       </main>
 
-      {/* 11. Footer */}
       <footer className="mt-16 border-t border-slate-200/80 bg-white/50 py-8 dark:border-slate-800 dark:bg-[#060913]">
         <div className="mx-auto flex max-w-[1280px] flex-wrap items-center justify-between gap-4 px-4 sm:px-8">
           <div className="flex items-center gap-2.5">

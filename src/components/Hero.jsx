@@ -5,7 +5,7 @@ export default function Hero() {
     <section className="relative overflow-hidden rounded-3xl border border-slate-200/90 bg-white/90 p-7 shadow-sm dark:border-slate-800 dark:bg-[#0b1120]/90 sm:p-12">
       <div className="flex flex-col-reverse items-center justify-between gap-10 lg:flex-row">
         <div className="flex-1 text-center lg:text-left">
-          <div className="inline-flex items-center gap-2 font-mono text-xs font-bold tracking-widest text-cyan-600 uppercase dark:text-cyan-400">
+          <div className="inline-flex flex-wrap items-center justify-center gap-2 font-mono text-xs font-bold tracking-widest text-cyan-600 uppercase dark:text-cyan-400 lg:justify-start">
             <span>PHYSICS × TECHNOLOGY</span>
             <span className="rounded-full bg-emerald-500/15 px-2.5 py-0.5 text-[11px] font-semibold text-emerald-600 dark:text-emerald-400">
               ● Sẵn sàng thực tập
@@ -21,7 +21,7 @@ export default function Hero() {
           </p>
 
           <p className="mt-4 max-w-2xl text-base leading-relaxed text-slate-600 dark:text-slate-300">
-            Kết nối vật lý thực nghiệm, hệ thống nhúng phần cứng và phát triển phần mềm để giải quyết những bài toán kỹ thuật thực tế.
+            Sinh viên ngành Vật lý học – Chuyên ngành Vật lý Tin học (HCMUS). Kết nối vật lý thực nghiệm, hệ thống nhúng phần cứng và phát triển phần mềm để giải quyết những bài toán kỹ thuật thực tế.
           </p>
 
           <div className="mt-7 flex flex-wrap items-center justify-center gap-3.5 lg:justify-start">
@@ -35,7 +35,7 @@ export default function Hero() {
               href="#contact"
               className="rounded-xl border border-slate-300 bg-white px-5 py-3 text-sm font-bold text-slate-800 transition hover:border-blue-500 hover:text-blue-600 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:border-cyan-400 dark:hover:text-cyan-400"
             >
-              Liên hệ / Tải CV
+              Liên hệ / Nhận CV
             </a>
             <a
               href="https://github.com/nguyenvohoangphuc1404-max"
@@ -48,7 +48,6 @@ export default function Hero() {
           </div>
         </div>
 
-        {/* Khung ảnh đại diện bo góc công nghệ giống mockup */}
         <div className="shrink-0 text-center">
           <div className="relative mx-auto h-48 w-44 overflow-hidden rounded-3xl border-2 border-blue-500/60 bg-slate-800 p-1.5 shadow-md sm:h-56 sm:w-52">
             <img
@@ -60,10 +59,9 @@ export default function Hero() {
         </div>
       </div>
 
-      {/* 3 thẻ thống kê tóm tắt giống mockup */}
       <div className="mt-10 grid grid-cols-1 gap-4 border-t border-slate-200/80 pt-8 dark:border-slate-800/80 sm:grid-cols-3">
         <div className="rounded-2xl border border-slate-200/80 bg-slate-50/80 p-5 text-center dark:border-slate-800 dark:bg-[#0f172a]">
-          <div className="text-2xl font-black text-slate-900 dark:text-white">05+</div>
+          <div className="text-2xl font-black text-slate-900 dark:text-white">07+</div>
           <div className="mt-1 text-xs font-medium text-slate-500 dark:text-slate-400">
             Dự án kỹ thuật & Nghiên cứu
           </div>
@@ -71,7 +69,7 @@ export default function Hero() {
         <div className="rounded-2xl border border-slate-200/80 bg-slate-50/80 p-5 text-center dark:border-slate-800 dark:bg-[#0f172a]">
           <div className="text-2xl font-black text-blue-600 dark:text-cyan-400">HCMUS</div>
           <div className="mt-1 text-xs font-medium text-slate-500 dark:text-slate-400">
-            Vật lý học – Vật lý Tin học
+            Vật lý Tin học · GPA 7.41 / 10
           </div>
         </div>
         <div className="rounded-2xl border border-slate-200/80 bg-slate-50/80 p-5 text-center dark:border-slate-800 dark:bg-[#0f172a]">

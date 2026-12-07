@@ -2,15 +2,30 @@ export default function ProjectVisual({ id }) {
   return (
     <div
       aria-hidden="true"
-      className="mb-4 flex h-28 w-full items-center justify-center overflow-hidden rounded-xl border border-slate-100 bg-gradient-to-br from-brand-50/80 via-slate-50 to-slate-100 dark:border-slate-700/60 dark:from-slate-900 dark:via-slate-800 dark:to-slate-900"
+      className="mb-4 flex h-28 w-full items-center justify-center overflow-hidden rounded-xl border border-slate-200/80 bg-gradient-to-br from-blue-50/70 via-slate-50 to-violet-50/60 dark:border-slate-800 dark:from-[#0d162c] dark:via-[#0b1120] dark:to-[#131029]"
     >
+      {id === 'white-led-cri' && (
+        <svg viewBox="0 0 240 80" className="h-full w-full px-6">
+          <path
+            d="M15 65 C 45 65, 55 18, 70 18 C 85 18, 95 62, 120 55 C 145 48, 160 22, 178 22 C 196 22, 205 65, 225 65"
+            fill="none"
+            stroke="#38bdf8"
+            strokeWidth="2.8"
+          />
+          <circle cx="178" cy="22" r="4.5" fill="#f43f5e" />
+          <text x="178" y="13" textAnchor="middle" fontSize="9" fill="#f43f5e" fontWeight="bold">
+            650 nm (R9)
+          </text>
+        </svg>
+      )}
+
       {id === 'optical-spectrum' && (
         <svg viewBox="0 0 240 80" className="h-full w-full px-4">
           <defs>
             <linearGradient id="specGrad" x1="0" y1="0" x2="1" y2="0">
               <stop offset="0%" stopColor="#3b82f6" />
-              <stop offset="50%" stopColor="#10b981" />
-              <stop offset="100%" stopColor="#ef4444" />
+              <stop offset="50%" stopColor="#22d3ee" />
+              <stop offset="100%" stopColor="#8b5cf6" />
             </linearGradient>
           </defs>
           <path
@@ -20,12 +35,12 @@ export default function ProjectVisual({ id }) {
             strokeWidth="3"
             strokeLinecap="round"
           />
-          <line x1="10" y1="68" x2="230" y2="68" stroke="currentColor" className="text-slate-300 dark:text-slate-600" strokeWidth="1.5" />
+          <line x1="10" y1="68" x2="230" y2="68" stroke="#64748b" strokeOpacity="0.4" strokeWidth="1.5" />
         </svg>
       )}
 
       {id === 'smart-turtle' && (
-        <svg viewBox="0 0 240 80" className="h-full w-full px-6 text-brand-700 dark:text-brand-50">
+        <svg viewBox="0 0 240 80" className="h-full w-full px-6 text-blue-600 dark:text-cyan-400">
           <rect x="30" y="22" width="44" height="36" rx="6" fill="none" stroke="currentColor" strokeWidth="2" />
           <text x="52" y="44" textAnchor="middle" fontSize="10" fill="currentColor" fontWeight="bold">ESP32</text>
           <line x1="74" y1="40" x2="112" y2="40" stroke="currentColor" strokeWidth="2" strokeDasharray="4 3" />
@@ -37,38 +52,61 @@ export default function ProjectVisual({ id }) {
         </svg>
       )}
 
-      {id === 'white-led-cri' && (
-        <svg viewBox="0 0 240 80" className="h-full w-full px-6">
+      {id === 'pid-pso-lfc' && (
+        <svg viewBox="0 0 240 80" className="h-full w-full px-6 text-violet-600 dark:text-violet-400">
+          <line x1="20" y1="40" x2="220" y2="40" stroke="#64748b" strokeOpacity="0.4" strokeDasharray="3 3" />
           <path
-            d="M15 65 C 45 65, 55 18, 70 18 C 85 18, 95 62, 120 55 C 145 48, 160 22, 178 22 C 196 22, 205 65, 225 65"
+            d="M20 40 Q 45 10, 70 48 T 120 37 T 170 40 L 220 40"
             fill="none"
-            stroke="#d97706"
+            stroke="currentColor"
             strokeWidth="2.8"
           />
-          <circle cx="178" cy="22" r="4" fill="#ef4444" />
-          <text x="178" y="13" textAnchor="middle" fontSize="9" fill="#ef4444" fontWeight="bold">650 nm</text>
+          <text x="175" y="26" fontSize="9" fill="currentColor" fontWeight="bold">PID-PSO</text>
         </svg>
       )}
 
       {id === 'ultrasonic-radar' && (
-        <svg viewBox="0 0 240 80" className="h-full w-full px-6 text-emerald-600 dark:text-emerald-400">
+        <svg viewBox="0 0 240 80" className="h-full w-full px-6 text-cyan-600 dark:text-cyan-400">
           <path d="M60 70 A 60 60 0 0 1 180 70" fill="none" stroke="currentColor" strokeWidth="1.5" opacity="0.5" />
           <path d="M85 70 A 35 35 0 0 1 155 70" fill="none" stroke="currentColor" strokeWidth="1.5" opacity="0.7" />
           <line x1="120" y1="70" x2="162" y2="26" stroke="currentColor" strokeWidth="2.5" />
-          <circle cx="152" cy="36" r="4" fill="#ef4444" />
+          <circle cx="152" cy="36" r="4" fill="#f43f5e" />
           <circle cx="120" cy="70" r="3.5" fill="currentColor" />
         </svg>
       )}
 
-      {id === 'portfolio-v2' && (
-        <svg viewBox="0 0 240 80" className="h-full w-full px-6 text-brand-700 dark:text-brand-50">
-          <rect x="45" y="14" width="150" height="52" rx="8" fill="none" stroke="currentColor" strokeWidth="2" />
-          <line x1="45" y1="26" x2="195" y2="26" stroke="currentColor" strokeWidth="1.5" />
-          <circle cx="55" cy="20" r="2" fill="currentColor" />
-          <circle cx="62" cy="20" r="2" fill="currentColor" />
-          <rect x="58" y="34" width="54" height="22" rx="4" fill="currentColor" opacity="0.15" />
-          <rect x="122" y="34" width="60" height="8" rx="2" fill="currentColor" opacity="0.3" />
-          <rect x="122" y="48" width="42" height="8" rx="2" fill="currentColor" opacity="0.2" />
+      {id === 'hand-tracking-ai' && (
+        <svg viewBox="0 0 240 80" className="h-full w-full px-6 text-blue-600 dark:text-cyan-400">
+          <circle cx="120" cy="54" r="5" fill="currentColor" />
+          {[
+            [85, 28],
+            [103, 18],
+            [120, 15],
+            [137, 19],
+            [154, 30],
+          ].map(([x, y], idx) => (
+            <g key={idx}>
+              <line x1="120" y1="54" x2={x} y2={y} stroke="currentColor" strokeWidth="2" opacity="0.7" />
+              <circle cx={x} cy={y} r="3.5" fill="#8b5cf6" />
+            </g>
+          ))}
+        </svg>
+      )}
+
+      {id === 'aqi-mnist-ml' && (
+        <svg viewBox="0 0 240 80" className="h-full w-full px-6 text-blue-600 dark:text-blue-400">
+          {[35, 52, 28, 60, 44, 55, 38].map((val, idx) => (
+            <rect
+              key={idx}
+              x={45 + idx * 22}
+              y={70 - val}
+              width="12"
+              height={val}
+              rx="3"
+              fill={idx === 3 ? '#22d3ee' : 'currentColor'}
+              opacity="0.8"
+            />
+          ))}
         </svg>
       )}
     </div>

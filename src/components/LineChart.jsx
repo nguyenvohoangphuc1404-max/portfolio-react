@@ -34,7 +34,6 @@ export default function LineChart({ points, unit, selected, onSelect, chartType 
         </linearGradient>
       </defs>
 
-      {/* Đường lưới ngang */}
       {[0, 0.5, 1].map((ratio) => {
         const yPos = h - pad - ratio * (h - pad * 2);
         const val = (min + ratio * span).toFixed(1);
@@ -56,12 +55,10 @@ export default function LineChart({ points, unit, selected, onSelect, chartType 
         );
       })}
 
-      {/* Trục cơ sở */}
       <line x1={pad} y1={h - pad} x2={w - pad} y2={h - pad} stroke="#64748b" strokeOpacity="0.4" />
 
       {chartType === 'line' ? (
         <>
-          {/* Vùng tô mờ dưới đường (sửa lỗi đen đặc) */}
           <polygon points={areaPoints} fill={`url(#areaGrad-${uid})`} />
           <polyline
             fill="none"

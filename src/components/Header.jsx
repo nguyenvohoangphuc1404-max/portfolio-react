@@ -50,7 +50,6 @@ export default function Header() {
         </nav>
       </div>
 
-      {/* Thanh tiến trình cuộn trang */}
       <div className="h-[2px] w-full bg-transparent">
         <div
           className="h-full bg-gradient-to-r from-blue-600 via-cyan-400 to-violet-500 transition-all duration-150"
