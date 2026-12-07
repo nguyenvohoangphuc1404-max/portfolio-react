@@ -5,26 +5,25 @@ export default function Hero() {
     <section className="relative overflow-hidden rounded-3xl border border-slate-200/90 bg-white/90 p-7 shadow-sm dark:border-slate-800 dark:bg-[#0b1120]/90 sm:p-12">
       <div className="flex flex-col-reverse items-center justify-between gap-10 lg:flex-row">
         <div className="flex-1 text-center lg:text-left">
-          <div className="inline-flex flex-wrap items-center justify-center gap-2 font-mono text-xs font-bold tracking-widest text-cyan-600 uppercase dark:text-cyan-400 lg:justify-start">
-            <span>PHYSICS × TECHNOLOGY</span>
+          <div className="inline-flex flex-wrap items-center justify-center gap-2 font-mono text-xs font-bold tracking-widest text-blue-600 uppercase dark:text-cyan-400 lg:justify-start">
+            <span>VẬT LÝ TIN HỌC · HỆ THỐNG NHÚNG & QUANG HỌC</span>
             <span className="rounded-full bg-emerald-500/15 px-2.5 py-0.5 text-[11px] font-semibold text-emerald-600 dark:text-emerald-400">
               ● Sẵn sàng thực tập
             </span>
           </div>
 
-          <h1 className="mt-3 text-3xl font-black tracking-tight text-slate-900 dark:text-white sm:text-5xl">
+          <h1 className="mt-3 text-4xl font-black tracking-tight text-slate-900 dark:text-white sm:text-6xl sm:leading-[1.1]">
             Nguyễn Võ Hoàng Phúc
           </h1>
 
-          <p className="mt-2 text-lg font-bold text-blue-600 dark:text-blue-400 sm:text-xl">
-            Embedded Systems & IoT Developer · Physics Informatics
+          <p className="mt-3 text-xl font-extrabold text-blue-600 dark:text-cyan-400 sm:text-2xl">
+            Kỹ thuật Hệ thống Nhúng IoT & Mô phỏng Vật lý
           </p>
 
           <p className="mt-4 max-w-2xl text-base leading-relaxed text-slate-600 dark:text-slate-300">
-            Sinh viên ngành Vật lý học – Chuyên ngành Vật lý Tin học (HCMUS). Kết nối vật lý thực nghiệm, hệ thống nhúng phần cứng và phát triển phần mềm để giải quyết những bài toán kỹ thuật thực tế.
+            Sinh viên ngành Vật lý học – Chuyên ngành Vật lý Tin học tại Trường Đại học Khoa học Tự nhiên, ĐHQG-HCM. Kết nối thực nghiệm vật lý, lập trình vi điều khiển và phát triển ứng dụng Web hiện đại.
           </p>
 
-          {/* Thông tin liên hệ nhanh đặt ngay đầu trang */}
           <div className="mt-5 flex flex-wrap items-center justify-center gap-2.5 text-xs font-semibold lg:justify-start">
             <a
               href="tel:0342385910"
@@ -66,12 +65,13 @@ export default function Hero() {
           </div>
         </div>
 
+        {/* Khung ảnh đại diện viền mảnh, đồng bộ tông màu chủ đạo */}
         <div className="shrink-0 text-center">
-          <div className="relative mx-auto h-48 w-44 overflow-hidden rounded-3xl border-2 border-blue-500/60 bg-slate-800 p-1.5 shadow-md sm:h-56 sm:w-52">
+          <div className="relative mx-auto h-48 w-44 overflow-hidden rounded-2xl border border-blue-500/40 bg-slate-900 p-1 shadow-sm dark:border-cyan-400/35 sm:h-56 sm:w-52">
             <img
               src={avatarImg}
               alt="Ảnh đại diện Nguyễn Võ Hoàng Phúc"
-              className="h-full w-full rounded-2xl object-cover object-top"
+              className="h-full w-full rounded-xl object-cover object-top"
             />
           </div>
         </div>
@@ -79,7 +79,7 @@ export default function Hero() {
 
       <div className="mt-10 grid grid-cols-1 gap-4 border-t border-slate-200/80 pt-8 dark:border-slate-800/80 sm:grid-cols-3">
         <div className="rounded-2xl border border-slate-200/80 bg-slate-50/80 p-5 text-center dark:border-slate-800 dark:bg-[#0f172a]">
-          <div className="text-2xl font-black text-slate-900 dark:text-white">08+</div>
+          <div className="text-2xl font-black text-slate-900 dark:text-white">09+</div>
           <div className="mt-1 text-xs font-medium text-slate-500 dark:text-slate-400">
             Dự án kỹ thuật & Nghiên cứu
           </div>
@@ -91,9 +91,9 @@ export default function Hero() {
           </div>
         </div>
         <div className="rounded-2xl border border-slate-200/80 bg-slate-50/80 p-5 text-center dark:border-slate-800 dark:bg-[#0f172a]">
-          <div className="text-2xl font-black text-violet-600 dark:text-violet-400">IoT & Optics</div>
+          <div className="text-2xl font-black text-violet-600 dark:text-violet-400">IoT · Quang học · AI</div>
           <div className="mt-1 text-xs font-medium text-slate-500 dark:text-slate-400">
-            Chuyên môn trọng tâm
+            Lĩnh vực chuyên môn
           </div>
         </div>
       </div>

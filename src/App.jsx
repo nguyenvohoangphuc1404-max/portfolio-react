@@ -10,7 +10,8 @@ import GitHubRepos from './components/GitHubRepos.jsx';
 import ContactForm from './components/ContactForm.jsx';
 import './index.css';
 
-const categories = ['all', 'Quang học', 'IoT', 'Tự động hóa'];
+const categories = ['all', 'Quang học', 'IoT', 'Tự động hóa', 'AI & Machine Learning', 'Phát triển Web'];
+
 export default function App() {
   const [activeCat, setActiveCat] = useState('all');
   const [seriesIdx, setSeriesIdx] = useState(0);
@@ -46,7 +47,7 @@ export default function App() {
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div>
               <span className="font-mono text-xs font-bold tracking-wider text-blue-600 uppercase dark:text-cyan-400">
-                Core Research Areas
+                LĨNH VỰC NGHIÊN CỨU & PHÁT TRIỂN
               </span>
               <h2 className="mt-1 text-2xl font-extrabold tracking-tight text-slate-900 dark:text-white sm:text-3xl">
                 Dự án & Nghiên cứu nổi bật ({shown.length}/{projects.length})
@@ -82,7 +83,7 @@ export default function App() {
           <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
             <div>
               <span className="font-mono text-xs font-bold tracking-wider text-blue-600 uppercase dark:text-cyan-400">
-                Laboratory Analytics
+                PHÂN TÍCH DỮ LIỆU THỰC NGHIỆM
               </span>
               <h2 className="mt-1 text-2xl font-extrabold tracking-tight text-slate-900 dark:text-white sm:text-3xl">
                 Trực quan hóa số liệu đo: {currentSeries.label}
@@ -186,10 +187,10 @@ export default function App() {
           <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
             <div>
               <span className="font-mono text-xs font-bold tracking-wider text-blue-600 uppercase dark:text-cyan-400">
-                Open Source & Code
+                MÃ NGUỒN MỞ
               </span>
               <h2 className="mt-1 text-2xl font-extrabold tracking-tight text-slate-900 dark:text-white sm:text-3xl">
-                GitHub Overview
+                Kho lưu trữ GitHub
               </h2>
             </div>
             <a
@@ -198,7 +199,7 @@ export default function App() {
               rel="noreferrer"
               className="text-sm font-bold text-blue-600 hover:underline dark:text-cyan-400"
             >
-              View profile (@nguyenvohoangphuc1404-max) ↗
+              Xem trang cá nhân (@nguyenvohoangphuc1404-max) ↗
             </a>
           </div>
           <GitHubRepos username="nguyenvohoangphuc1404-max" />
@@ -208,10 +209,10 @@ export default function App() {
           <div className="grid gap-8 rounded-3xl border border-slate-200/90 bg-white p-7 dark:border-slate-800 dark:bg-[#0b1120] lg:grid-cols-5 sm:p-10">
             <div className="lg:col-span-2">
               <span className="font-mono text-xs font-bold tracking-wider text-blue-600 uppercase dark:text-cyan-400">
-                Contact
+                LIÊN HỆ
               </span>
               <h2 className="mt-1 text-2xl font-extrabold text-slate-900 dark:text-white sm:text-3xl">
-                Let's work together.
+                Kết nối & Hợp tác
               </h2>
               <p className="mt-3 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
                 Liên hệ để trao đổi về dự án nhúng IoT, mô phỏng quang học hoặc cơ hội hợp tác nghiên cứu và thực tập.
@@ -246,7 +247,7 @@ export default function App() {
               HP.DEV
             </span>
             <span className="text-xs text-slate-500">
-              © 2026 Nguyễn Võ Hoàng Phúc · Physics × Technology
+              © 2026 Nguyễn Võ Hoàng Phúc · Vật lý Tin học & Công nghệ
             </span>
           </div>
 

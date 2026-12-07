@@ -4,7 +4,7 @@ export default function ProjectCard({ project, onOpen }) {
   return (
     <article className="group flex flex-col justify-between rounded-2xl border border-slate-200/90 bg-white p-5 transition-all hover:border-blue-500/60 dark:border-slate-800 dark:bg-[#0b1120] dark:hover:border-cyan-400/50">
       <div>
-        <ProjectVisual id={project.id} />
+        <ProjectVisual id={project.id} image={project.image} title={project.title} />
 
         <div className="font-mono text-[11px] font-bold tracking-wider text-blue-600 uppercase dark:text-cyan-400">
           {project.code}

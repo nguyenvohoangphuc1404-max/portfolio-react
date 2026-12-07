@@ -1,33 +1,33 @@
 const skillGroups = [
   {
     icon: '🔌',
-    title: 'Embedded Systems',
+    title: 'Hệ thống Nhúng (Embedded)',
     items: ['ESP32', 'Arduino', 'C / C++', 'I2C', 'UART', 'SPI', 'Proteus PCB'],
   },
   {
     icon: '📡',
-    title: 'Internet of Things',
+    title: 'Internet vạn vật (IoT)',
     items: ['MQTT', 'ThingsBoard', 'ESP-NOW', 'HC-SR04', 'Photodiode'],
   },
   {
     icon: '💻',
-    title: 'Software & AI',
-    items: ['Python', 'OpenCV', 'MediaPipe', 'React', 'JavaScript', 'Tailwind CSS', 'SQL'],
+    title: 'Phát triển Phần mềm & Web',
+    items: ['React', 'JavaScript', 'TypeScript', 'Tailwind CSS', 'HTML5 / CSS3', 'SQL'],
+  },
+  {
+    icon: '🧠',
+    title: 'AI & Học máy (Machine Learning)',
+    items: ['Python', 'OpenCV', 'MediaPipe', 'Random Forest', 'Scikit-learn'],
   },
   {
     icon: '🔬',
-    title: 'Physics & Optics',
-    items: ['Spectroscopy', 'White LED CRI', 'MATLAB', 'OriginLab', 'IES TM-30-18'],
+    title: 'Vật lý & Quang học Thực nghiệm',
+    items: ['Đo phổ quang học', 'Tối ưu CRI LED trắng', 'MATLAB', 'OriginLab', 'IES TM-30-18'],
   },
   {
     icon: '⚙️',
-    title: 'Industrial Automation',
-    items: ['PLC Omron CP2E', 'Ladder Logic', 'CX-Programmer', 'PID-PSO'],
-  },
-  {
-    icon: '📊',
-    title: 'Data & Simulation',
-    items: ['Data Analysis', 'Signal Processing', 'Random Forest', 'Numerical Methods'],
+    title: 'Tự động hóa & Mô phỏng',
+    items: ['PLC Omron CP2E', 'Ladder Logic', 'CX-Programmer', 'Điều khiển PID-PSO'],
   },
 ];
 
@@ -35,12 +35,12 @@ const certificates = [
   {
     badge: 'NGOẠI NGỮ',
     title: 'Chứng chỉ Tiếng Anh (VSTEP)',
-    desc: 'Đạt chuẩn năng lực ngoại ngữ theo Khung năng lực ngoại ngữ 6 bậc dùng cho Việt Nam; đọc hiểu tài liệu nghiên cứu chuyên ngành và giao tiếp học thuật[cite: 15].',
+    desc: 'Đạt chuẩn năng lực ngoại ngữ theo Khung năng lực ngoại ngữ 6 bậc dùng cho Việt Nam; đọc hiểu tài liệu nghiên cứu chuyên ngành và giao tiếp học thuật.',
   },
   {
-    badge: 'CNTT',
+    badge: 'TIN HỌC',
     title: 'Chứng chỉ Tin học cơ sở',
-    desc: 'Chuẩn kỹ năng sử dụng CNTT cơ bản theo Thông tư 03/2014/TT-BTTTT; thành thạo tin học văn phòng và khai thác công cụ phục vụ nghiên cứu[cite: 15].',
+    desc: 'Chuẩn kỹ năng sử dụng CNTT cơ bản theo Thông tư 03/2014/TT-BTTTT; thành thạo tin học văn phòng và khai thác công cụ phục vụ nghiên cứu.',
   },
 ];
 
@@ -48,34 +48,33 @@ const timeline = [
   {
     period: '2023 – Hiện tại',
     title: 'Trường Đại học Khoa học Tự nhiên – ĐHQG-HCM (HCMUS)',
-    place: 'Ngành: Vật lý học – Chuyên ngành Vật lý Tin học · GPA: 7.41 / 10[cite: 14]',
+    place: 'Ngành: Vật lý học – Chuyên ngành Vật lý Tin học · GPA: 7.41 / 10',
     desc: 'Tập trung vào đo lường vật lý bằng máy tính, lập trình hệ thống nhúng, xử lý tín hiệu số và mô phỏng quang học.',
   },
   {
     period: '2026',
     title: 'Hội nghị Khoa học Trẻ ĐHQG-HCM 2026',
-    place: 'Báo cáo nghiên cứu tối ưu chỉ số hoàn màu CRI cho LED ánh sáng trắng',
-    desc: 'Mô phỏng phổ phát xạ vùng 600–750 nm trên MATLAB, đánh giá độ trung thực màu theo chuẩn IES TM-30-18.',
+    place: 'Báo cáo nghiên cứu tối ưu chỉ số hoàn màu CRI cho đèn LED ánh sáng trắng',
+    desc: 'Mô phỏng phổ phát xạ vùng 600–750 nm trên MATLAB, đánh giá độ trung thực màu theo chuẩn quốc tế IES TM-30-18.',
   },
   {
     period: '2025',
     title: 'Tham gia Giải thưởng Khoa học Sinh viên Euréka lần thứ 27',
-    place: 'Thí sinh đề tài: Đánh giá chất lượng màu LED theo chuẩn quốc tế IES TM-30-18[cite: 16]',
-    desc: 'Khảo sát chỉ số trung thực Rf, chỉ số dải màu Rg, đồ thị vector màu (CVG) và kiểm soát độ lệch màu Duv qua OriginLab[cite: 16].',
+    place: 'Thí sinh đề tài: Đánh giá chất lượng màu LED theo chuẩn quốc tế IES TM-30-18',
+    desc: 'Khảo sát chỉ số trung thực Rf, chỉ số dải màu Rg, đồ thị vectơ màu (CVG) và kiểm soát độ lệch màu Duv qua OriginLab.',
   },
 ];
 
 export default function About() {
   return (
     <section id="about" className="mt-14 scroll-mt-20 space-y-12">
-      {/* Bento Grid Kỹ năng */}
       <div>
         <div className="mb-6">
           <span className="font-mono text-xs font-bold tracking-wider text-blue-600 uppercase dark:text-cyan-400">
-            Technical Stack
+            NĂNG LỰC CHUYÊN MÔN
           </span>
           <h2 className="mt-1 text-2xl font-extrabold tracking-tight text-slate-900 dark:text-white sm:text-3xl">
-            Kỹ năng & Công nghệ chuyên môn
+            Kỹ năng & Công nghệ sử dụng
           </h2>
         </div>
 
@@ -108,7 +107,6 @@ export default function About() {
         </div>
       </div>
 
-      {/* Khu vực Nghiên cứu khoa học nổi bật */}
       <div
         id="research"
         className="scroll-mt-20 rounded-3xl border border-blue-500/25 bg-gradient-to-br from-blue-50/70 via-white to-violet-50/60 p-7 dark:border-blue-500/20 dark:from-[#0b132b] dark:via-[#0b1120] dark:to-[#130f26] sm:p-9"
@@ -116,7 +114,7 @@ export default function About() {
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
             <span className="font-mono text-xs font-bold tracking-wider text-violet-600 uppercase dark:text-violet-400">
-              Scientific Research Spotlight
+              NGHIÊN CỨU KHOA HỌC TRỌNG TÂM
             </span>
             <h2 className="mt-1 text-2xl font-extrabold text-slate-900 dark:text-white">
               Nghiên cứu LED ánh sáng trắng & Tối ưu chỉ số hoàn màu (CRI)
@@ -128,10 +126,10 @@ export default function About() {
         </div>
 
         <p className="mt-4 text-sm leading-relaxed text-slate-600 dark:text-slate-300 sm:text-base">
-          Nghiên cứu giải quyết nhược điểm thiếu hụt vùng phổ đỏ ở LED ánh sáng trắng thương mại thông qua việc bổ sung thành phần phát xạ đỏ trong dải bước sóng{' '}
+          Nghiên cứu giải quyết nhược điểm thiếu hụt vùng phổ đỏ ở đèn LED ánh sáng trắng thương mại thông qua việc bổ sung thành phần phát xạ đỏ trong dải bước sóng{' '}
           <strong className="text-slate-900 dark:text-white">600–750 nm</strong>. Sử dụng mô hình hàm Gaussian bất đối xứng trên MATLAB để mô phỏng phổ tổng hợp, nâng chỉ số hoàn màu CRI từ{' '}
-          <strong className="text-slate-900 dark:text-white">76 lên 96</strong> và đánh giá chất lượng màu sắc theo hệ tiêu chuẩn{' '}
-          <strong className="text-slate-900 dark:text-white">IES TM-30-18 (Rf, Rg, CVG)</strong>[cite: 16].
+          <strong className="text-slate-900 dark:text-white">76 lên 96</strong> và đánh giá chất lượng màu sắc theo hệ tiêu chuẩn quốc tế{' '}
+          <strong className="text-slate-900 dark:text-white">IES TM-30-18 (Rf, Rg, CVG)</strong>.
         </p>
 
         <div className="mt-6 grid gap-3 sm:grid-cols-3">
@@ -156,12 +154,11 @@ export default function About() {
         </div>
       </div>
 
-      {/* Học vấn, Hoạt động & Chứng chỉ chuyên môn */}
       <div className="grid gap-8 lg:grid-cols-5">
         <div className="lg:col-span-3">
           <div className="mb-5">
             <span className="font-mono text-xs font-bold tracking-wider text-blue-600 uppercase dark:text-cyan-400">
-              Education & Milestones
+              HỌC VẤN & CỘT MỐC
             </span>
             <h2 className="mt-1 text-2xl font-extrabold tracking-tight text-slate-900 dark:text-white">
               Học vấn & Hoạt động nghiên cứu
@@ -193,7 +190,7 @@ export default function About() {
         <div className="lg:col-span-2">
           <div className="mb-5">
             <span className="font-mono text-xs font-bold tracking-wider text-blue-600 uppercase dark:text-cyan-400">
-              Certifications
+              CHỨNG CHỈ
             </span>
             <h2 className="mt-1 text-2xl font-extrabold tracking-tight text-slate-900 dark:text-white">
               Chứng chỉ chuyên môn
