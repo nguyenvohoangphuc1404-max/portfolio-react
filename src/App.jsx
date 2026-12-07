@@ -3,9 +3,11 @@ import { projects } from './data/projects.js';
 import { series } from './data/measurements.js';
 import Header from './components/Header.jsx';
 import Hero from './components/Hero.jsx';
+import About from './components/About.jsx';
 import TagFilter from './components/TagFilter.jsx';
 import ProjectList from './components/ProjectList.jsx';
 import GitHubRepos from './components/GitHubRepos.jsx';
+import Lab from './components/Lab.jsx';
 import LineChart from './components/LineChart.jsx';
 import ContactForm from './components/ContactForm.jsx';
 import './index.css';
@@ -39,8 +41,9 @@ export default function App() {
       <div className="mx-auto max-w-4xl">
         <Header />
         <Hero />
+        <About />
 
-        <section id="projects" className="mt-14 scroll-mt-20">
+        <section id="projects" className="mt-16 scroll-mt-20 border-t border-slate-200/80 pt-12 dark:border-slate-800">
           <div className="flex flex-wrap items-end justify-between gap-2">
             <div>
               <h2 className="text-2xl font-extrabold tracking-tight text-slate-900 dark:text-white">
@@ -82,6 +85,8 @@ export default function App() {
           </div>
           <GitHubRepos username="nguyenvohoangphuc1404-max" />
         </section>
+
+        <Lab />
 
         <section id="measurements" className="mt-16 scroll-mt-20 border-t border-slate-200/80 pt-12 dark:border-slate-800">
           <div className="mb-5">

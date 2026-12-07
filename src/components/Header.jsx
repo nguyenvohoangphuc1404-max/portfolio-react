@@ -14,29 +14,23 @@ export default function Header() {
           <span>Nguyễn Võ Hoàng Phúc</span>
         </a>
 
-        <nav className="flex flex-wrap items-center gap-5 text-sm font-medium text-slate-600 dark:text-slate-300">
-          <a
-            href="#projects"
-            className="transition-colors hover:text-brand-700 dark:hover:text-brand-50"
-          >
+        <nav className="flex flex-wrap items-center gap-4 text-sm font-medium text-slate-600 dark:text-slate-300 sm:gap-5">
+          <a href="#about" className="transition-colors hover:text-brand-700 dark:hover:text-brand-50">
+            Giới thiệu
+          </a>
+          <a href="#projects" className="transition-colors hover:text-brand-700 dark:hover:text-brand-50">
             Dự án
           </a>
-          <a
-            href="#repos"
-            className="transition-colors hover:text-brand-700 dark:hover:text-brand-50"
-          >
-            Repo GitHub
+          <a href="#repos" className="transition-colors hover:text-brand-700 dark:hover:text-brand-50">
+            GitHub
           </a>
-          <a
-            href="#measurements"
-            className="transition-colors hover:text-brand-700 dark:hover:text-brand-50"
-          >
-            Số liệu đo
+          <a href="#lab" className="transition-colors hover:text-brand-700 dark:hover:text-brand-50">
+            Phòng Lab
           </a>
-          <a
-            href="#contact"
-            className="transition-colors hover:text-brand-700 dark:hover:text-brand-50"
-          >
+          <a href="#measurements" className="transition-colors hover:text-brand-700 dark:hover:text-brand-50">
+            Số liệu
+          </a>
+          <a href="#contact" className="transition-colors hover:text-brand-700 dark:hover:text-brand-50">
             Liên hệ
           </a>
           <ThemeToggle />
