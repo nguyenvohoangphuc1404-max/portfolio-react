@@ -1,0 +1,2 @@
+# AI Log
+- Dùng AI/Copilot gợi ý phân tách cây component (Header, Hero, TagFilter, ProjectList, ProjectCard, LineChart, ContactForm) và xác định state tối thiểu (`activeTag`, `query`, `count`, `selected`, `form`) theo 5 bước "Thinking in React", tránh lưu derived data (`shown`, `avg`) vào state.
