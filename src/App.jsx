@@ -81,13 +81,16 @@ export default function App() {
 
         <section id="analytics" className="mt-14 scroll-mt-20">
           <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
-            <div>
+            <div className="max-w-2xl">
               <span className="font-mono text-xs font-bold tracking-wider text-blue-600 uppercase dark:text-cyan-400">
-                PHÂN TÍCH DỮ LIỆU THỰC NGHIỆM
+                MÔ PHỎNG & TRỰC QUAN HÓA DỮ LIỆU
               </span>
               <h2 className="mt-1 text-2xl font-extrabold tracking-tight text-slate-900 dark:text-white sm:text-3xl">
-                Trực quan hóa số liệu đo: {currentSeries.label}
+                Dashboard phân tích dữ liệu cảm biến
               </h2>
+              <p className="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+                Mô phỏng dữ liệu cảm biến nhiệt độ LM35 và cảm biến ánh sáng LDR. Ứng dụng React State và SVG để trực quan hóa dữ liệu, tương tác với các điểm đo và tính toán các thông số thống kê tự động.
+              </p>
             </div>
 
             <div className="flex flex-wrap items-center gap-2">
@@ -153,6 +156,10 @@ export default function App() {
                 chartType={chartType}
               />
             </div>
+
+            <p className="mt-3 text-center text-xs italic text-slate-500 dark:text-slate-400">
+              * Dữ liệu giả lập phục vụ minh họa kỹ năng xử lý và trực quan hóa dữ liệu, không phải số liệu đo thực nghiệm.
+            </p>
 
             <div className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-4">
               <div className="rounded-xl border border-slate-200/80 bg-slate-50 p-3.5 dark:border-slate-800 dark:bg-slate-900">
