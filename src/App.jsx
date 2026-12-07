@@ -5,6 +5,7 @@ import Header from './components/Header.jsx';
 import Hero from './components/Hero.jsx';
 import TagFilter from './components/TagFilter.jsx';
 import ProjectList from './components/ProjectList.jsx';
+import GitHubRepos from './components/GitHubRepos.jsx';
 import LineChart from './components/LineChart.jsx';
 import ContactForm from './components/ContactForm.jsx';
 import './index.css';
@@ -39,7 +40,7 @@ export default function App() {
       <Hero />
 
       <section id="projects" className="section">
-        <h2>Dự án của mình</h2>
+        <h2 className="text-2xl font-bold">Dự án của mình</h2>
         <div className="toolbar">
           <TagFilter tags={tags} activeTag={activeTag} onChange={setActiveTag} />
           <input
@@ -54,8 +55,15 @@ export default function App() {
         <ProjectList projects={shown} onReset={resetFilters} />
       </section>
 
+      <section id="repos" className="section">
+        <h2 className="mb-4 text-2xl font-bold">Repo GitHub</h2>
+        <GitHubRepos username="nguyenvohoangphuc1404-max" />
+      </section>
+
       <section id="measurements" className="section">
-        <h2>Số liệu đo: {currentSeries.label}</h2>
+        <h2 className="mb-3 text-2xl font-bold">
+          Số liệu đo: {currentSeries.label}
+        </h2>
 
         <div className="filters">
           {series.map((s, idx) => (
@@ -105,7 +113,7 @@ export default function App() {
       </section>
 
       <section id="contact" className="section">
-        <h2>Liên hệ</h2>
+        <h2 className="mb-4 text-2xl font-bold">Liên hệ</h2>
         <ContactForm />
       </section>
     </div>

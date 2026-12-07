@@ -1,14 +1,38 @@
+import { useState } from 'react';
 import ProjectCard from './ProjectCard.jsx';
+import ProjectDialog from './ProjectDialog.jsx';
 
-export default function ProjectList({ projects }) {
+export default function ProjectList({ projects, onReset }) {
+  const [selected, setSelected] = useState(null);
+
   if (projects.length === 0) {
-    return <p>Không có dự án phù hợp.</p>;
+    return (
+      <div className="empty-state">
+        <p>Không có dự án phù hợp.</p>
+        {onReset && (
+          <button type="button" onClick={onReset}>
+            Xoá lọc
+          </button>
+        )}
+      </div>
+    );
   }
+
   return (
-    <ul className="projects">
-      {projects.map((p) => (
-        <ProjectCard key={p.id} project={p} />
-      ))}
-    </ul>
+    <>
+      <div className="grid gap-6 md:grid-cols-2">
+        {projects.map((p) => (
+          <ProjectCard
+            key={p.id}
+            project={p}
+            onOpen={() => setSelected(p)}
+          />
+        ))}
+      </div>
+      <ProjectDialog
+        project={selected}
+        onClose={() => setSelected(null)}
+      />
+    </>
   );
 }
