@@ -35,87 +35,163 @@ export default function App() {
   }
 
   return (
-    <div className="container">
-      <Header />
-      <Hero />
+    <div className="min-h-screen px-4 pb-12 sm:px-6">
+      <div className="mx-auto max-w-4xl">
+        <Header />
+        <Hero />
 
-      <section id="projects" className="section">
-        <h2 className="text-2xl font-bold">Dự án của mình</h2>
-        <div className="toolbar">
-          <TagFilter tags={tags} activeTag={activeTag} onChange={setActiveTag} />
-          <input
-            type="search"
-            className="search-input"
-            placeholder="Tìm theo tên dự án..."
-            value={query}
-            onChange={(e) => setQuery(e.target.value)}
-          />
-        </div>
-        <p className="count-info">Đang hiện {shown.length} dự án</p>
-        <ProjectList projects={shown} onReset={resetFilters} />
-      </section>
+        <section id="projects" className="mt-14 scroll-mt-20">
+          <div className="flex flex-wrap items-end justify-between gap-2">
+            <div>
+              <h2 className="text-2xl font-extrabold tracking-tight text-slate-900 dark:text-white">
+                Dự án nổi bật
+              </h2>
+              <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
+                Các đề tài nghiên cứu vật lý, hệ thống nhúng IoT và phát triển phần mềm
+              </p>
+            </div>
+            <span className="rounded-full bg-slate-100 px-3 py-1 text-xs font-semibold text-slate-600 dark:bg-slate-800 dark:text-slate-300">
+              Đang hiện {shown.length} / {projects.length} dự án
+            </span>
+          </div>
 
-      <section id="repos" className="section">
-        <h2 className="mb-4 text-2xl font-bold">Repo GitHub</h2>
-        <GitHubRepos username="nguyenvohoangphuc1404-max" />
-      </section>
-
-      <section id="measurements" className="section">
-        <h2 className="mb-3 text-2xl font-bold">
-          Số liệu đo: {currentSeries.label}
-        </h2>
-
-        <div className="filters">
-          {series.map((s, idx) => (
-            <button
-              key={s.id}
-              type="button"
-              className={idx === seriesIdx ? 'active' : ''}
-              onClick={() => {
-                setSeriesIdx(idx);
-                setCount(s.points.length);
-                setSelected(0);
-              }}
-            >
-              {s.label}
-            </button>
-          ))}
-        </div>
-
-        <div className="chart-controls">
-          <label>
-            Số điểm hiển thị: <strong>{count}</strong>
+          <div className="mt-5 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-slate-200/80 bg-slate-50/70 p-3 dark:border-slate-800 dark:bg-slate-800/40">
+            <TagFilter tags={tags} activeTag={activeTag} onChange={setActiveTag} />
             <input
-              type="range"
-              min="3"
-              max={currentSeries.points.length}
-              value={count}
-              onChange={(e) => setCount(Number(e.target.value))}
+              type="search"
+              className="w-full rounded-lg border border-slate-300 bg-white px-3.5 py-1.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-brand-700 focus:outline-none dark:border-slate-700 dark:bg-slate-900 dark:text-white sm:w-64"
+              placeholder="Tìm theo tên dự án..."
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
             />
-          </label>
-        </div>
+          </div>
 
-        <LineChart
-          points={points}
-          unit={currentSeries.unit}
-          selected={safeSelected}
-          onSelect={setSelected}
-        />
+          <div className="mt-6">
+            <ProjectList projects={shown} onReset={resetFilters} />
+          </div>
+        </section>
 
-        <div className="stats">
-          <span>Số điểm: <strong>{points.length}</strong></span>
-          <span>Trung bình: <strong>{avg} {currentSeries.unit}</strong></span>
-          <span>
-            Điểm đang chọn (#{safeSelected + 1}):{' '}
-            <strong>{points[safeSelected]} {currentSeries.unit}</strong>
-          </span>
-        </div>
-      </section>
+        <section id="repos" className="mt-16 scroll-mt-20 border-t border-slate-200/80 pt-12 dark:border-slate-800">
+          <div className="mb-6">
+            <h2 className="text-2xl font-extrabold tracking-tight text-slate-900 dark:text-white">
+              Kho mã nguồn GitHub
+            </h2>
+            <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
+              Cập nhật tự động từ tài khoản @nguyenvohoangphuc1404-max
+            </p>
+          </div>
+          <GitHubRepos username="nguyenvohoangphuc1404-max" />
+        </section>
 
-      <section id="contact" className="section">
-        <h2 className="mb-4 text-2xl font-bold">Liên hệ</h2>
-        <ContactForm />
-      </section>
+        <section id="measurements" className="mt-16 scroll-mt-20 border-t border-slate-200/80 pt-12 dark:border-slate-800">
+          <div className="mb-5">
+            <h2 className="text-2xl font-extrabold tracking-tight text-slate-900 dark:text-white">
+              Trực quan hóa số liệu đo: {currentSeries.label}
+            </h2>
+            <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
+              Kéo thanh trượt để thay đổi số mẫu hoặc nhấp trực tiếp vào từng điểm dữ liệu trên đồ thị
+            </p>
+          </div>
+
+          <div className="rounded-2xl border border-slate-200/90 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-slate-800/60">
+            <div className="flex flex-wrap items-center justify-between gap-4">
+              <div className="filters">
+                {series.map((s, idx) => (
+                  <button
+                    key={s.id}
+                    type="button"
+                    className={idx === seriesIdx ? 'active' : ''}
+                    onClick={() => {
+                      setSeriesIdx(idx);
+                      setCount(s.points.length);
+                      setSelected(0);
+                    }}
+                  >
+                    {s.label}
+                  </button>
+                ))}
+              </div>
+
+              <label className="flex items-center gap-3 text-sm font-medium text-slate-700 dark:text-slate-300">
+                <span>
+                  Số điểm: <strong className="text-brand-700 dark:text-brand-50">{count}</strong>
+                </span>
+                <input
+                  type="range"
+                  min="3"
+                  max={currentSeries.points.length}
+                  value={count}
+                  className="accent-brand-700"
+                  onChange={(e) => setCount(Number(e.target.value))}
+                />
+              </label>
+            </div>
+
+            <div className="mt-5 overflow-x-auto">
+              <LineChart
+                points={points}
+                unit={currentSeries.unit}
+                selected={safeSelected}
+                onSelect={setSelected}
+              />
+            </div>
+
+            <div className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-3">
+              <div className="rounded-xl bg-slate-50 p-3.5 dark:bg-slate-900/70">
+                <div className="text-xs text-slate-500 dark:text-slate-400">Tổng số mẫu</div>
+                <div className="mt-1 text-lg font-bold text-slate-900 dark:text-white">
+                  {points.length} điểm
+                </div>
+              </div>
+              <div className="rounded-xl bg-slate-50 p-3.5 dark:bg-slate-900/70">
+                <div className="text-xs text-slate-500 dark:text-slate-400">Giá trị trung bình</div>
+                <div className="mt-1 text-lg font-bold text-brand-700 dark:text-brand-50">
+                  {avg} {currentSeries.unit}
+                </div>
+              </div>
+              <div className="rounded-xl bg-slate-50 p-3.5 dark:bg-slate-900/70">
+                <div className="text-xs text-slate-500 dark:text-slate-400">
+                  Điểm đang chọn (#{safeSelected + 1})
+                </div>
+                <div className="mt-1 text-lg font-bold text-slate-900 dark:text-white">
+                  {points[safeSelected]} {currentSeries.unit}
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="contact" className="mt-16 scroll-mt-20 border-t border-slate-200/80 pt-12 dark:border-slate-800">
+          <div className="grid gap-8 md:grid-cols-5">
+            <div className="md:col-span-2">
+              <h2 className="text-2xl font-extrabold tracking-tight text-slate-900 dark:text-white">
+                Kết nối & Liên hệ
+              </h2>
+              <p className="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+                Bạn có câu hỏi về các dự án IoT, mô phỏng quang học hoặc muốn trao đổi học thuật? Hãy để lại lời nhắn nhé.
+              </p>
+              <div className="mt-5 space-y-2 text-sm text-slate-600 dark:text-slate-300">
+                <p>
+                  <strong className="text-slate-900 dark:text-white">Email:</strong>{' '}
+                  nguyenvohoangphuc1404@gmail.com
+                </p>
+                <p>
+                  <strong className="text-slate-900 dark:text-white">Đơn vị:</strong>{' '}
+                  ĐH Khoa học Tự nhiên, ĐHQG-HCM
+                </p>
+              </div>
+            </div>
+
+            <div className="rounded-2xl border border-slate-200/90 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-slate-800/60 md:col-span-3">
+              <ContactForm />
+            </div>
+          </div>
+        </section>
+
+        <footer className="mt-16 border-t border-slate-200/80 pt-6 text-center text-xs text-slate-500 dark:border-slate-800 dark:text-slate-400">
+          © 2026 Nguyễn Võ Hoàng Phúc · Xây dựng với React, Vite & Tailwind CSS v4
+        </footer>
+      </div>
     </div>
   );
 }

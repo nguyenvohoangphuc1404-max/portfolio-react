@@ -13,9 +13,10 @@ export default function ThemeToggle() {
       type="button"
       aria-pressed={dark}
       onClick={() => setDark(!dark)}
-      className="rounded border border-slate-300 px-3 py-1 text-sm dark:border-slate-600"
+      className="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 bg-slate-50 px-3 py-1.5 text-xs font-semibold text-slate-700 transition hover:border-brand-700 hover:text-brand-700 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:border-brand-50 dark:hover:text-brand-50"
     >
-      {dark ? 'Chế độ sáng' : 'Chế độ tối'}
+      <span aria-hidden="true">{dark ? '☀️' : '🌙'}</span>
+      <span>{dark ? 'Sáng' : 'Tối'}</span>
     </button>
   );
 }
