@@ -79,7 +79,7 @@ export default function Hero() {
 
       <div className="mt-10 grid grid-cols-1 gap-4 border-t border-slate-200/80 pt-8 dark:border-slate-800/80 sm:grid-cols-3">
         <div className="rounded-2xl border border-slate-200/80 bg-slate-50/80 p-5 text-center dark:border-slate-800 dark:bg-[#0f172a]">
-          <div className="text-2xl font-black text-slate-900 dark:text-white">07+</div>
+          <div className="text-2xl font-black text-slate-900 dark:text-white">08+</div>
           <div className="mt-1 text-xs font-medium text-slate-500 dark:text-slate-400">
             Dự án kỹ thuật & Nghiên cứu
           </div>

@@ -14,28 +14,18 @@ export default function ProjectVisual({ id }) {
           />
           <circle cx="178" cy="22" r="4.5" fill="#f43f5e" />
           <text x="178" y="13" textAnchor="middle" fontSize="9" fill="#f43f5e" fontWeight="bold">
-            650 nm (R9)
+            CRI 76 → 96
           </text>
         </svg>
       )}
 
-      {id === 'optical-spectrum' && (
-        <svg viewBox="0 0 240 80" className="h-full w-full px-4">
-          <defs>
-            <linearGradient id="specGrad" x1="0" y1="0" x2="1" y2="0">
-              <stop offset="0%" stopColor="#3b82f6" />
-              <stop offset="50%" stopColor="#22d3ee" />
-              <stop offset="100%" stopColor="#8b5cf6" />
-            </linearGradient>
-          </defs>
-          <path
-            d="M10 68 Q 55 66, 75 35 T 110 62 T 155 14 T 195 65 L 230 68"
-            fill="none"
-            stroke="url(#specGrad)"
-            strokeWidth="3"
-            strokeLinecap="round"
-          />
-          <line x1="10" y1="68" x2="230" y2="68" stroke="#64748b" strokeOpacity="0.4" strokeWidth="1.5" />
+      {id === 'eureka-ies-tm30' && (
+        <svg viewBox="0 0 240 80" className="h-full w-full px-6 text-violet-600 dark:text-cyan-400">
+          <circle cx="120" cy="40" r="26" fill="none" stroke="currentColor" strokeWidth="1.5" strokeDasharray="3 3" />
+          <circle cx="120" cy="40" r="16" fill="none" stroke="#8b5cf6" strokeWidth="2" />
+          <text x="120" y="43" textAnchor="middle" fontSize="9" fill="currentColor" fontWeight="bold">
+            TM-30
+          </text>
         </svg>
       )}
 
@@ -45,7 +35,7 @@ export default function ProjectVisual({ id }) {
           <text x="52" y="44" textAnchor="middle" fontSize="10" fill="currentColor" fontWeight="bold">ESP32</text>
           <line x1="74" y1="40" x2="112" y2="40" stroke="currentColor" strokeWidth="2" strokeDasharray="4 3" />
           <circle cx="130" cy="40" r="16" fill="none" stroke="currentColor" strokeWidth="2" />
-          <text x="130" y="43" textAnchor="middle" fontSize="9" fill="currentColor">MQTT</text>
+          <text x="130" y="43" textAnchor="middle" fontSize="8.5" fill="currentColor">NOW</text>
           <line x1="146" y1="40" x2="180" y2="40" stroke="currentColor" strokeWidth="2" />
           <rect x="180" y="25" width="32" height="30" rx="5" fill="none" stroke="currentColor" strokeWidth="2" />
           <path d="M188 44 Q196 34 204 44" fill="none" stroke="currentColor" strokeWidth="2" />
@@ -65,24 +55,20 @@ export default function ProjectVisual({ id }) {
         </svg>
       )}
 
-      {id === 'gesture-led-esp32' && (
+      {id === 'hand-tracking-sign' && (
         <svg viewBox="0 0 240 80" className="h-full w-full px-6 text-blue-600 dark:text-cyan-400">
-          <circle cx="95" cy="54" r="5" fill="currentColor" />
+          <circle cx="120" cy="54" r="5" fill="currentColor" />
           {[
-            [68, 28],
-            [82, 18],
-            [95, 15],
-            [108, 19],
-            [121, 30],
+            [85, 28],
+            [103, 18],
+            [120, 15],
+            [137, 19],
+            [154, 30],
           ].map(([x, y], idx) => (
             <g key={idx}>
-              <line x1="95" y1="54" x2={x} y2={y} stroke="currentColor" strokeWidth="2" opacity="0.7" />
+              <line x1="120" y1="54" x2={x} y2={y} stroke="currentColor" strokeWidth="2" opacity="0.7" />
               <circle cx={x} cy={y} r="3.5" fill="#8b5cf6" />
             </g>
-          ))}
-          <line x1="132" y1="40" x2="156" y2="40" stroke="currentColor" strokeWidth="2" strokeDasharray="3 3" />
-          {[22, 34, 46, 58].map((yPos, idx) => (
-            <circle key={idx} cx="174" cy={yPos} r="4" fill={idx < 3 ? '#22d3ee' : '#64748b'} />
           ))}
         </svg>
       )}
@@ -98,6 +84,32 @@ export default function ProjectVisual({ id }) {
               <line x1="68" y1={yPos} x2="82" y2={yPos} stroke="currentColor" strokeWidth="2" />
               <line x1="158" y1={yPos} x2="172" y2={yPos} stroke="currentColor" strokeWidth="2" />
             </g>
+          ))}
+        </svg>
+      )}
+
+      {id === 'mnist-digit-ml' && (
+        <svg viewBox="0 0 240 80" className="h-full w-full px-6 text-violet-600 dark:text-cyan-400">
+          <rect x="92" y="16" width="56" height="48" rx="8" fill="none" stroke="currentColor" strokeWidth="2" />
+          <text x="120" y="47" textAnchor="middle" fontSize="22" fill="currentColor" fontWeight="bold">
+            0–9
+          </text>
+        </svg>
+      )}
+
+      {id === 'aqi-forecast-web' && (
+        <svg viewBox="0 0 240 80" className="h-full w-full px-6 text-blue-600 dark:text-blue-400">
+          {[35, 52, 28, 60, 44, 55, 38].map((val, idx) => (
+            <rect
+              key={idx}
+              x={45 + idx * 22}
+              y={70 - val}
+              width="12"
+              height={val}
+              rx="3"
+              fill={idx === 3 ? '#22d3ee' : 'currentColor'}
+              opacity="0.8"
+            />
           ))}
         </svg>
       )}
