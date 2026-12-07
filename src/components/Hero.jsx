@@ -60,7 +60,7 @@ export default function Hero() {
         <div className="shrink-0">
           <div className="relative h-40 w-40 overflow-hidden rounded-full border-4 border-white bg-gradient-to-br from-brand-500 to-brand-700 shadow-lg ring-2 ring-brand-500/30 dark:border-slate-800 sm:h-48 sm:w-48">
             <img
-              src="/avatar.jpg"
+              src="/avatar.png"
               alt="Ảnh chân dung Nguyễn Võ Hoàng Phúc"
               className="h-full w-full object-cover"
             />
