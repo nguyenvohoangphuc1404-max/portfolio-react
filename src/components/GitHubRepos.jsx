@@ -1,3 +1,4 @@
+
 import { useEffect, useState } from 'react';
 import RepoSkeleton from './RepoSkeleton.jsx';
 
@@ -5,6 +6,7 @@ const CACHE_KEY = 'hp_github_repos_v2';
 const CACHE_TTL = 1000 * 60 * 30;
 
 const customDescriptions = {
+  'portfolio-next': 'Trang Portfolio cá nhân sử dụng Next.js, TypeScript và shadcn/ui.',
   'portfolio-react': 'Trang Portfolio cá nhân xây dựng bằng React, Vite và Tailwind CSS, triển khai trên Vercel.',
   'finance-planner': 'Ứng dụng Web quản lý tài chính cá nhân Full-Stack (Next.js, TypeScript, Neon PostgreSQL).',
   'portfolio': 'Phiên bản Portfolio tĩnh giới thiệu hồ sơ học thuật và các dự án nghiên cứu Vật lý Tin học.',
@@ -18,34 +20,63 @@ export default function GitHubRepos({ username }) {
 
   useEffect(() => {
     let active = true;
-    const cached = localStorage.getItem(CACHE_KEY);
-    if (cached) {
+    const cacheKey = `${CACHE_KEY}:${username}`;
+
+    async function loadRepos() {
       try {
-        const parsed = JSON.parse(cached);
-        if (Date.now() - parsed.time < CACHE_TTL && Array.isArray(parsed.data)) {
-          setRepos(parsed.data);
-          setStatus('success');
-          return;
+        const cached = localStorage.getItem(cacheKey);
+
+        if (cached) {
+          const parsed = JSON.parse(cached);
+
+          if (
+            Date.now() - parsed.time < CACHE_TTL &&
+            Array.isArray(parsed.data)
+          ) {
+            return parsed.data;
+          }
         }
       } catch {
-        localStorage.removeItem(CACHE_KEY);
+        // Bỏ qua cache không hợp lệ.
       }
+
+      const res = await fetch(
+        `https://api.github.com/users/${username}/repos?sort=updated&per_page=6`
+      );
+
+      if (!res.ok) {
+        throw new Error('GitHub API error');
+      }
+
+      const data = await res.json();
+      const filtered = data.filter((r) => !r.fork).slice(0, 6);
+
+      try {
+        localStorage.setItem(
+          cacheKey,
+          JSON.stringify({
+            time: Date.now(),
+            data: filtered,
+          })
+        );
+      } catch {
+        // Vẫn hiển thị nếu không lưu được cache.
+      }
+
+      return filtered;
     }
 
-    fetch(`https://api.github.com/users/${username}/repos?sort=updated&per_page=6`)
-      .then((res) => {
-        if (!res.ok) throw new Error('GitHub API error');
-        return res.json();
-      })
+    loadRepos()
       .then((data) => {
         if (!active) return;
-        const filtered = data.filter((r) => !r.fork).slice(0, 6);
-        setRepos(filtered);
+
+        setRepos(data);
         setStatus('success');
-        localStorage.setItem(CACHE_KEY, JSON.stringify({ time: Date.now(), data: filtered }));
       })
       .catch(() => {
-        if (active) setStatus('error');
+        if (active) {
+          setStatus('error');
+        }
       });
 
     return () => {
@@ -95,12 +126,16 @@ export default function GitHubRepos({ username }) {
               <h3 className="font-mono text-base font-bold text-slate-900 group-hover:text-blue-600 dark:text-white dark:group-hover:text-cyan-400">
                 {repo.name}
               </h3>
+
               <span className="rounded-full border border-slate-200 px-2.5 py-0.5 text-[11px] font-medium text-slate-500 dark:border-slate-700 dark:text-slate-400">
                 Công khai
               </span>
             </div>
+
             <p className="mt-2.5 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
-              {customDescriptions[repo.name] || repo.description || 'Kho mã nguồn dự án kỹ thuật và lập trình trên GitHub.'}
+              {customDescriptions[repo.name] ||
+                repo.description ||
+                'Kho mã nguồn dự án kỹ thuật và lập trình trên GitHub.'}
             </p>
           </div>
 
@@ -109,6 +144,7 @@ export default function GitHubRepos({ username }) {
               <span className="h-2.5 w-2.5 rounded-full bg-blue-500" />
               {repo.language || 'Code'}
             </span>
+
             <span>★ {repo.stargazers_count}</span>
           </div>
         </a>
