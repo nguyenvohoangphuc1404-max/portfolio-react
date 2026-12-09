@@ -2,16 +2,16 @@
 import { useEffect, useState } from 'react';
 import RepoSkeleton from './RepoSkeleton.jsx';
 
-const CACHE_KEY = 'hp_github_repos_v2';
+const CACHE_KEY = 'hp_github_repos_v3';
 const CACHE_TTL = 1000 * 60 * 30;
+
+const hiddenRepos = ['game-tu-tien', 'Game-Trial'];
 
 const customDescriptions = {
   'portfolio-next': 'Trang Portfolio cá nhân sử dụng Next.js, TypeScript và shadcn/ui.',
   'portfolio-react': 'Trang Portfolio cá nhân xây dựng bằng React, Vite và Tailwind CSS, triển khai trên Vercel.',
   'finance-planner': 'Ứng dụng Web quản lý tài chính cá nhân Full-Stack (Next.js, TypeScript, Neon PostgreSQL).',
   'portfolio': 'Phiên bản Portfolio tĩnh giới thiệu hồ sơ học thuật và các dự án nghiên cứu Vật lý Tin học.',
-  'game-tu-tien': 'Nguyên mẫu game nhập vai hành động 2D phát triển trên nền tảng HTML5 Canvas và JavaScript.',
-  'Game-Trial': 'Dự án thử nghiệm cơ chế điều khiển nhân vật và hệ thống chiến đấu trên trình duyệt Web.',
 };
 
 export default function GitHubRepos({ username }) {
@@ -49,7 +49,12 @@ export default function GitHubRepos({ username }) {
       }
 
       const data = await res.json();
-      const filtered = data.filter((r) => !r.fork).slice(0, 6);
+
+      const filtered = data
+        .filter(
+          (r) => !r.fork && !hiddenRepos.includes(r.name)
+        )
+        .slice(0, 6);
 
       try {
         localStorage.setItem(
@@ -112,7 +117,7 @@ export default function GitHubRepos({ username }) {
   }
 
   return (
-    <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+    <div className="grid gap-4 sm:grid-cols-2">
       {repos.map((repo) => (
         <a
           key={repo.id}
